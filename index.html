@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎨 創意畫畫遊樂場｜9合1益智與創作大挑戰</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --secondary: #10b981;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-home {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-home:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+    }
+
+    .btn-success {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .btn-warning {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* 大廳首頁 */
+    #lobby {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 50px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 10px 0 16px;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .badge-easy {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-hard {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-art {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    /* 遊戲舞台區 */
+    #stage-container {
+      display: none;
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-bar {
+      width: 100%;
+      background: white;
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .game-info h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .game-info p {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 工具列（針對小畫家與萬花筒） */
+    .toolbar {
+      width: 100%;
+      background: white;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-section {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .color-swatch.active {
+      transform: scale(1.2);
+      border: 3px solid #1e293b;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    canvas {
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      touch-action: none;
+      cursor: crosshair;
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+
+    /* 算式著色底部色盤 */
+    #color-math-palette {
+      display: none;
+      width: 100%;
+      background: white;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .math-bucket {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .math-bucket.active {
+      border-color: #1e293b;
+      transform: scale(1.06);
+    }
+
+    /* 過關慶祝彈窗 */
+    #win-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 24px;
+      padding: 32px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: pop 0.25s ease-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box h3 {
+      font-size: 1.7rem;
+      margin: 10px 0;
+      color: var(--primary);
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎨 創意畫畫遊樂場</h1>
+    <button id="btn-back-home" class="btn btn-home" style="display:none;" onclick="goHome()">🏠 回遊戲大廳</button>
+  </header>
+
+  <!-- 遊戲選擇大廳 -->
+  <main id="lobby">
+    <div class="section-title">🧩 益智解謎與數學邏輯（自由切換 🟢簡單 / 🔥進階）</div>
+    <div class="grid">
+      <div class="card" onclick="openGame('dots')">
+        <div>
+          <div class="card-icon">🔢</div>
+          <h3 class="card-title">邏輯連連看</h3>
+          <p class="card-desc">依序連接畫布上的圓點，揭開隱藏的可愛圖案！</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-easy">🟢 1～30 順序</span>
+          <span class="badge badge-hard">🔥 小三倍數與算式</span>
+        </div>
+      </div>
+
+      <div class="card" onclick="openGame('symmetry')">
+        <div>
+          <div class="card-icon">🦋</div>
+          <h3 class="card-title">幾何鏡像對稱畫</h3>
+          <p class="card-desc">觀察對稱軸另一側的線條，畫出完美的鏡像另一半！</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-easy">🟢 左右對稱</span>
+          <span class="badge badge-hard">🔥 斜角/四象限對稱</span>
+        </div>
+      </div>
+
+      <div class="card" onclick="openGame('onestroke')">
+        <div>
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">一筆畫大挑戰</h3>
+          <p class="card-desc">畫筆不離紙、每條線只能走一次，挑戰走完所有路徑！</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-easy">🟢 經典入門圖形</span>
+          <span class="badge badge-hard">🔥 多邊形星芒網格</span>
+        </div>
+      </div>
+
+      <div class="card" onclick="openGame('memory')">
+        <div>
+          <div class="card-icon">🧠</div>
+          <h3 class="card-title">瞬間記憶臨摹</h3>
+          <p class="card-desc">仔細觀察圖案 5 秒鐘，圖案消失後憑記憶畫出來！</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-easy">🟢 簡單幾何折線</span>
+          <span class="badge badge-hard">🔥 星空星座與立體圖</span>
+        </div>
+      </div>
+
+      <div class="card" onclick="openGame('physics')">
+        <div>
+          <div class="card-icon">⚽</div>
+          <h3 class="card-title">物理畫線滾球</h3>
+          <p class="card-desc">畫出斜坡與橋樑，讓受重力滾落的小球順利掉進籃框！</p>
+        </div>
+🟢 單段斜坡橋樑
+🔥 障礙牆高低差軌道
+
+🖍️
+算式數字著色畫
+算出每個區塊的答案，選對顏色桶點擊填色完成插畫！
+🟢 10以內加減法
+🔥 小三乘法與加減
+
+🔍
+隱藏圖形找一找
+在交錯的幾何線條網格中，找出並描出指定的目標圖形！
+🟢 基礎幾何四邊形
+🔥 複合六邊形與星芒
+
+
+🎨 自由藝術創作區
+
+
+
+❄️
+曼陀羅萬花筒畫布
+隨手畫一筆，自動放射鏡像成華麗的雪花與幾何圖騰！
+✨ 6 / 8 / 12 鏡像對稱
+🌈 彩虹漸層筆刷
+
+🖌️
+超級小畫家
+復原重做、粗細調整、虛線/螢光筆/噴槍與各種幾何形狀工具！
+🛠️ 完整繪圖工具組
+💾 支援圖片下載
+
+
+
+遊戲標題
+任務提示說明
+🎉🏆✨
+太厲害了！挑戰成功！
+你完美完成了這道畫畫關卡！
+留在本關
+下一關 ➡️
+
+
+const canvas = document.getElementById('main-canvas');
+const ctx = canvas.getContext('2d');
+const lobby = document.getElementById('lobby');
+const stageContainer = document.getElementById('stage-container');
+const btnBackHome = document.getElementById('btn-back-home');
+const gameTitleEl = document.getElementById('game-title');
+const gamePromptEl = document.getElementById('game-prompt');
+const gameControlsEl = document.getElementById('game-controls');
+const artToolbarEl = document.getElementById('art-toolbar');
+const colorMathPaletteEl = document.getElementById('color-math-palette');
+const winModal = document.getElementById('win-modal');
+let currentGame = '';
+let difficulty = 'easy'; // 'easy' | 'hard'
+let levelIndex = 0;
+let animFrameId = null;
+let timerId = null;
+// 通用指標座標轉換
+function getPos(e) {
+const rect = canvas.getBoundingClientRect();
+const scaleX = canvas.width / rect.width;
+const scaleY = canvas.height / rect.height;
+const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+return {
+x: (clientX - rect.left) * scaleX,
+y: (clientY - rect.top) * scaleY
+};
+}
+function clearTimers() {
+if (animFrameId) cancelAnimationFrame(animFrameId);
+if (timerId) clearInterval(timerId);
+animFrameId = null;
+timerId = null;
+}
+function goHome() {
+clearTimers();
+winModal.style.display = 'none';
+stageContainer.style.display = 'none';
+btnBackHome.style.display = 'none';
+lobby.style.display = 'block';
+currentGame = '';
+}
+function closeModal() {
+winModal.style.display = 'none';
+}
+function showWin(title = '太棒了！過關成功！', desc = '你的觀察力與畫畫技巧真厲害！') {
+document.getElementById('win-title').textContent = title;
+document.getElementById('win-desc').textContent = desc;
+winModal.style.display = 'flex';
+}
+function nextLevel() {
+closeModal();
+levelIndex++;
+initCurrentGame();
+}
+function setDifficulty(diff) {
+difficulty = diff;
+levelIndex = 0;
+initCurrentGame();
+}
+function openGame(gameKey) {
+currentGame = gameKey;
+difficulty = 'easy';
+levelIndex = 0;
+lobby.style.display = 'none';
+stageContainer.style.display = 'flex';
+btnBackHome.style.display = 'inline-flex';
+initCurrentGame();
+}
+function renderDifficultyControls(extraButtonsHTML = '') {
+gameControlsEl.innerHTML = <button class="btn btn-outline ${difficulty === 'easy' ? 'active' : ''}" onclick="setDifficulty('easy')">🟢 簡單</button> <button class="btn btn-outline ${difficulty === 'hard' ? 'active' : ''}" onclick="setDifficulty('hard')">🔥 進階</button> ${extraButtonsHTML};
+}
+function initCurrentGame() {
+clearTimers();
+artToolbarEl.style.display = 'none';
+colorMathPaletteEl.style.display = 'none';
+ctx.setLineDash([]);
+ctx.globalAlpha = 1;
+ctx.globalCompositeOperation = 'source-over';
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+// 移除舊的事件監聽（透過克隆替換或統一狀態機）
+resetCanvasListeners();
+switch (currentGame) {
+case 'dots': initDotsGame(); break;
+case 'symmetry': initSymmetryGame(); break;
+case 'onestroke': initOneStrokeGame(); break;
+case 'memory': initMemoryGame(); break;
+case 'physics': initPhysicsGame(); break;
+case 'colormath': initColorMathGame(); break;
+case 'hidden': initHiddenShapeGame(); break;
+case 'mandala': initMandalaGame(); break;
+case 'paint': initPaintGame(); break;
+}
+}
+let pointerDownHandler = null;
+let pointerMoveHandler = null;
+let pointerUpHandler = null;
+function resetCanvasListeners() {
+if (pointerDownHandler) {
+canvas.removeEventListener('mousedown', pointerDownHandler);
+canvas.removeEventListener('touchstart', pointerDownHandler);
+}
+if (pointerMoveHandler) {
+canvas.removeEventListener('mousemove', pointerMoveHandler);
+canvas.removeEventListener('touchmove', pointerMoveHandler);
+}
+if (pointerUpHandler) {
+window.removeEventListener('mouseup', pointerUpHandler);
+window.removeEventListener('touchend', pointerUpHandler);
+}
+}
+function bindCanvasEvents(onDown, onMove, onUp) {
+pointerDownHandler = (e) => { if (e.cancelable) e.preventDefault(); onDown(getPos(e)); };
+pointerMoveHandler = (e) => { if (e.cancelable) e.preventDefault(); onMove(getPos(e)); };
+pointerUpHandler = (e) => { onUp(); };
+canvas.addEventListener('mousedown', pointerDownHandler);
+canvas.addEventListener('touchstart', pointerDownHandler, { passive: false });
+canvas.addEventListener('mousemove', pointerMoveHandler);
+canvas.addEventListener('touchmove', pointerMoveHandler, { passive: false });
+window.addEventListener('mouseup', pointerUpHandler);
+window.addEventListener('touchend', pointerUpHandler);
+}
+/* =========================================================
+1. 邏輯連連看 (簡單: 1~30 順序 / 進階: 小三乘法倍數與加減)
+========================================================= */
+function initDotsGame() {
+gameTitleEl.textContent = '🔢 邏輯連連看';
+renderDifficultyControls(<button class="btn btn-warning" onclick="initCurrentGame()">🔄 重玩本關</button>);
+// 產生 30 個點組成的「火箭」或「皇冠」座標（簡單難度 1~30）
+const rocket30 = [
+{x:380,y:45},{x:415,y:85},{x:435,y:135},{x:445,y:190},{x:445,y:250},
+{x:445,y:305},{x:490,y:345},{x:495,y:395},{x:450,y:375},{x:430,y:375},
+{x:435,y:405},{x:410,y:405},{x:400,y:445},{x:380,y:420},{x:360,y:445},
+{x:350,y:405},{x:325,y:405},{x:330,y:375},{x:310,y:375},{x:265,y:395},
+{x:270,y:345},{x:315,y:305},{x:315,y:250},{x:315,y:190},{x:325,y:135},
+{x:345,y:85},{x:380,y:140},{x:405,y:175},{x:380,y:210},{x:355,y:175}
+];
+const starCrown30 = [
+{x:160,y:380},{x:140,y:310},{x:120,y:240},{x:100,y:160},{x:165,y:210},
+{x:225,y:255},{x:255,y:180},{x:285,y:110},{x:330,y:185},{x:380,y:250},
+{x:430,y:185},{x:475,y:110},{x:505,y:180},{x:535,y:255},{x:595,y:210},
+{x:660,y:160},{x:640,y:240},{x:620,y:310},{x:600,y:380},{x:530,y:395},
+{x:455,y:405},{x:380,y:410},{x:305,y:405},{x:230,y:395},{x:210,y:345},
+{x:295,y:350},{x:380,y:355},{x:465,y:350},{x:550,y:345},{x:380,y:305}
+];
+// 進階小三題庫（14~16個點，考驗3的倍數、4的倍數或加減排序）
+const hardLevels = [
+{
+rule: '請按照【3 的倍數】從小到大連連看（3 → 6 → 9 ...）',
+pts: [
+{x:380,y:60,label:'3'},{x:430,y:170,label:'6'},{x:550,y:180,label:'9'},
+{x:460,y:260,label:'12'},{x:495,y:380,label:'15'},{x:380,y:315,label:'18'},
+{x:265,y:380,label:'21'},{x:300,y:260,label:'24'},{x:210,y:180,label:'27'},
+{x:330,y:170,label:'30'},{x:380,y:60,label:'33'}
+],
+decoys: [{x:150,y:90,label:'14'},{x:610,y:100,label:'25'},{x:160,y:410,label:'19'},{x:600,y:410,label:'32'}]
+},
+{
+rule: '請按照【算式答案從小到大】連連看！',
+pts: [
+{x:240,y:140,label:'2×3'},{x:380,y:90,label:'4×2'},{x:520,y:140,label:'5+7'},
+{x:570,y:260,label:'3×5'},{x:500,y:380,label:'20-2'},{x:380,y:420,label:'7×3'},
+{x:260,y:380,label:'15+9'},{x:190,y:260,label:'4×7'},{x:240,y:140,label:'6×5'}
+],
+decoys: [{x:380,y:250,label:'99'}]
+}
+];
+let points = [];
+let decoys = [];
+if (difficulty === 'easy') {
+const shape = levelIndex % 2 === 0 ? rocket30 : starCrown30;
+points = shape.map((p, i) => ({ ...p, label: String(i + 1) }));
+gamePromptEl.textContent = '🟢 簡單模式：請依序從 1 連到 30，看看會變成什麼圖案！';
+} else {
+const lv = hardLevels[levelIndex % hardLevels.length];
+points = lv.pts;
+decoys = lv.decoys;
+gamePromptEl.textContent = 🔥 進階模式：${lv.rule};
+}
+let currentIdx = 0;
+let isDragging = false;
+let dragPos = null;
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+// 已連接的線段
+if (currentIdx > 0) {
+ctx.beginPath();
+ctx.moveTo(points[0].x, points[0].y);
+for (let i = 1; i <= currentIdx && i < points.length; i++) {
+ctx.lineTo(points[i].x, points[i].y);
+}
+ctx.strokeStyle = '#4f46e5';
+ctx.lineWidth = 5;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.stroke();
+}
+// 拖曳中的輔助線
+if (isDragging && dragPos && currentIdx < points.length - 1) {
+ctx.beginPath();
+ctx.moveTo(points[currentIdx].x, points[currentIdx].y);
+ctx.lineTo(dragPos.x, dragPos.y);
+ctx.strokeStyle = '#94a3b8';
+ctx.lineWidth = 3;
+ctx.setLineDash([6, 6]);
+ctx.stroke();
+ctx.setLineDash([]);
+}
+// 干擾點
+decoys.forEach(d => drawNode(d.x, d.y, d.label, '#f1f5f9', '#64748b', '#cbd5e1'));
+// 正式點位
+points.forEach((p, idx) => {
+const isDone = idx <= currentIdx;
+const isNext = idx === currentIdx + 1;
+// 若起點與終點重疊，顯示最新狀態
+if (idx === points.length - 1 && idx !== 0 && Math.hypot(p.x - points[0].x, p.y - points[0].y) < 5 && currentIdx < points.length - 1) {
+return;
+}
+drawNode(
+p.x, p.y, p.label,
+isDone ? '#10b981' : (isNext ? '#fef3c7' : '#ffffff'),
+isDone ? '#ffffff' : '#1e293b',
+isDone ? '#059669' : (isNext ? '#f59e0b' : '#4f46e5')
+);
+});
+}
+function drawNode(x, y, text, bg, fg, border) {
+ctx.beginPath();
+ctx.arc(x, y, 17, 0, Math.PI * 2);
+ctx.fillStyle = bg;
+ctx.fill();
+ctx.lineWidth = 3;
+ctx.strokeStyle = border;
+ctx.stroke();
+ctx.fillStyle = fg;
+ctx.font = 'bold 13px sans-serif';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText(text, x, y);
+}
+function checkHit(pos) {
+if (currentIdx >= points.length - 1) return;
+const target = points[currentIdx + 1];
+if (Math.hypot(pos.x - target.x, pos.y - target.y) <= 26) {
+currentIdx++;
+draw();
+if (currentIdx === points.length - 1) {
+setTimeout(() => showWin('連連看大成功！', '所有點位都精準連接完成囉！'), 250);
+}
+}
+}
+bindCanvasEvents(
+(pos) => {
+// 點擊當前點或直接點擊下一個目標點皆可
+if (Math.hypot(pos.x - points[currentIdx].x, pos.y - points[currentIdx].y) <= 28) {
+isDragging = true;
+dragPos = pos;
+} else {
+checkHit(pos);
+isDragging = true;
+dragPos = pos;
+}
+draw();
+},
+(pos) => {
+if (!isDragging) return;
+dragPos = pos;
+checkHit(pos);
+draw();
+},
+() => {
+isDragging = false;
+dragPos = null;
+draw();
+}
+);
+draw();
+}
+/* =========================================================
+2. 幾何鏡像對稱畫 (簡單: 左右對稱 / 進階: 斜角與四象限對稱)
+========================================================= */
+function initSymmetryGame() {
+gameTitleEl.textContent = '🦋 幾何鏡像對稱畫';
+renderDifficultyControls(<button class="btn btn-outline" onclick="initCurrentGame()">🗑 清除重畫</button> <button class="btn btn-success" onclick="checkSymmetryWin()">✨ 完成檢查</button>);
+const W = canvas.width, H = canvas.height;
+const cx = W / 2, cy = H / 2;
+// 定義左側/基準端點，程式自動計算鏡像目標點
+const easyTemplates = [
+// 蝴蝶翅膀折線
+[{x:cx,y:120},{x:cx-140,y:70},{x:cx-180,y:170},{x:cx-100,y:240},{x:cx-160,y:330},{x:cx-90,y:400},{x:cx,y:340}],
+// 聖誕樹
+[{x:cx,y:70},{x:cx-90,y:180},{x:cx-40,y:180},{x:cx-130,y:290},{x:cx-60,y:290},{x:cx-170,y:400},{x:cx,y:400}]
+];
+const hardTemplates = [
+// 四象限幾何星芒
+[{x:cx,y:70},{x:cx-50,y:180},{x:cx-160,y:150},{x:cx-110,y:250}],
+// 四象限鑽石花紋
+[{x:cx,y:90},{x:cx-120,y:130},{x:cx-80,y:210},{x:cx-170,y:250}]
+];
+let userStrokes = [];
+let currentStroke = [];
+let isDrawing = false;
+let targetSamplePoints = [];
+if (difficulty === 'easy') {
+gamePromptEl.textContent = '🟢 簡單模式：請沿著右邊的淡色提示點，畫出與左邊「左右對稱」的圖案！';
+} else {
+gamePromptEl.textContent = '🔥 進階模式（小六幾何）：請畫出【上下左右四象限完全對稱】的幾何圖形！';
+}
+function buildTargets() {
+targetSamplePoints = [];
+if (difficulty === 'easy') {
+const pts = easyTemplates[levelIndex % easyTemplates.length];
+for (let i = 0; i < pts.length - 1; i++) {
+const p1 = { x: 2 * cx - pts[i].x, y: pts[i].y };
+const p2 = { x: 2 * cx - pts[i+1].x, y: pts[i+1].y };
+sampleSegment(p1, p2, 12);
+}
+} else {
+const pts = hardTemplates[levelIndex % hardTemplates.length];
+// 產生其他三個象限的線段取樣點
+const transforms = [
+(p) => ({ x: 2 * cx - p.x, y: p.y }), // 右上
+(p) => ({ x: p.x, y: 2 * cy - p.y }), // 左下
+(p) => ({ x: 2 * cx - p.x, y: 2 * cy - p.y }) // 右下
+];
+transforms.forEach(fn => {
+for (let i = 0; i < pts.length - 1; i++) {
+sampleSegment(fn(pts[i]), fn(pts[i+1]), 10);
+}
+});
+}
+}
+function sampleSegment(a, b, steps) {
+for (let s = 0; s <= steps; s++) {
+const t = s / steps;
+targetSamplePoints.push({
+x: a.x + (b.x - a.x) * t,
+y: a.y + (b.y - a.y) * t
+});
+}
+}
+function draw() {
+ctx.clearRect(0, 0, W, H);
+// 畫淡網格背景
+ctx.strokeStyle = '#f1f5f9';
+ctx.lineWidth = 1;
+for (let x = 20; x < W; x += 20) {
+ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+}
+for (let y = 20; y < H; y += 20) {
+ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+}
+// 畫對稱軸
+ctx.strokeStyle = '#ef4444';
+ctx.lineWidth = 2;
+ctx.setLineDash([8, 6]);
+ctx.beginPath(); ctx.moveTo(cx, 15); ctx.lineTo(cx, H - 15); ctx.stroke();
+if (difficulty === 'hard') {
+ctx.beginPath(); ctx.moveTo(15, cy); ctx.lineTo(W - 15, cy); ctx.stroke();
+}
+ctx.setLineDash([]);
+// 畫題目基準線（藍色實線）
+const basePts = difficulty === 'easy'
+? easyTemplates[levelIndex % easyTemplates.length]
+: hardTemplates[levelIndex % hardTemplates.length];
+ctx.beginPath();
+ctx.moveTo(basePts[0].x, basePts[0].y);
+basePts.forEach(p => ctx.lineTo(p.x, p.y));
+ctx.strokeStyle = '#3b82f6';
+ctx.lineWidth = 6;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.stroke();
+// 畫目標參考節點提示（淡橘色小圓點）
+targetSamplePoints.forEach((p, idx) => {
+if (idx % 4 === 0) {
+ctx.beginPath();
+ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(245, 158, 11, 0.35)';
+ctx.fill();
+}
+});
+// 畫玩家筆畫
+ctx.strokeStyle = '#10b981';
+ctx.lineWidth = 6;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+[...userStrokes, currentStroke].forEach(stroke => {
+if (stroke.length < 2) return;
+ctx.beginPath();
+ctx.moveTo(stroke[0].x, stroke[0].y);
+stroke.forEach(p => ctx.lineTo(p.x, p.y));
+ctx.stroke();
+});
+}
+window.checkSymmetryWin = function() {
+const allUserPts = userStrokes.flat();
+if (allUserPts.length < 10) {
+alert('請先在對稱區域畫出鏡像線條喔！');
+return;
+}
+let covered = 0;
+targetSamplePoints.forEach(tp => {
+const hit = allUserPts.some(up => Math.hypot(up.x - tp.x, up.y - tp.y) <= 24);
+if (hit) covered++;
+});
+const ratio = covered / targetSamplePoints.length;
+if (ratio >= 0.72) {
+showWin('對稱大師過關！', 精準度高達 ${Math.round(ratio * 100)}%！);
+} else {
+alert(目前對稱覆蓋率約 ${Math.round(ratio * 100)}%，再把淡橘色參考點連得更完整一點（達 72% 以上）就過關囉！);
+}
+};
+bindCanvasEvents(
+(pos) => { isDrawing = true; currentStroke = [pos]; draw(); },
+(pos) => { if (!isDrawing) return; currentStroke.push(pos); draw(); },
+() => { if (isDrawing && currentStroke.length > 0) userStrokes.push(currentStroke); isDrawing = false; currentStroke = []; draw(); }
+);
+buildTargets();
+draw();
+}
+/* =========================================================
+3. 一筆畫大挑戰 (歐拉路徑精準判定)
+========================================================= */
+function initOneStrokeGame() {
+gameTitleEl.textContent = '✏️ 一筆畫大挑戰';
+renderDifficultyControls(<button class="btn btn-warning" onclick="initCurrentGame()">🔄 重新開始本題</button>);
+const easyGraphs = [
+// 小房子
+{
+hint: '🟢 簡單模式：從底部的奇數頂點出發，一筆畫完小房子（每條線只能走一次）！',
+nodes: [{x:380,y:90},{x:250,y:210},{x:510,y:210},{x:250,y:400},{x:510,y:400}],
+edges: [[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[1,4],[2,3]]
+},
+// 雙菱形蝴蝶結
+{
+hint: '🟢 簡單模式：一筆畫完蝴蝶結，不重複走任何一條線！',
+nodes: [{x:180,y:140},{x:180,y:360},{x:380,y:250},{x:580,y:140},{x:580,y:360}],
+edges: [[0,1],[0,2],[1,2],[2,3],[2,4],[3,4]]
+}
+];
+const hardGraphs = [
+// 六芒星內接網格（歐拉路徑）
+{
+hint: '🔥 進階模式（小六拓撲邏輯）：先找出只有「奇數條線連接」的頂點作為起點！',
+nodes: [
+{x:380,y:65},{x:530,y:155},{x:530,y:345},{x:380,y:435},{x:230,y:345},{x:230,y:155},{x:380,y:250}
+],
+edges: [
+[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],
+[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],
+[0,2],[2,4],[4,0] // 使其中兩個頂點成為奇數度數
+]
+},
+// 立體雙層信封矩陣
+{
+hint: '🔥 進階模式：計算奇數頂點再出發，一筆走完所有邊線！',
+nodes: [
+{x:200,y:110},{x:380,y:110},{x:560,y:110},
+{x:200,y:250},{x:380,y:250},{x:560,y:250},
+{x:200,y:390},{x:380,y:390},{x:560,y:390}
+],
+edges: [
+[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],
+[0,3],[3,6],[1,4],[4,7],[2,5],[5,8],
+[0,4],[4,8],[2,4],[4,6]
+]
+}
+];
+const graph = difficulty === 'easy'
+? easyGraphs[levelIndex % easyGraphs.length]
+: hardGraphs[levelIndex % hardGraphs.length];
+gamePromptEl.textContent = graph.hint;
+let visitedEdges = new Set();
+let currentNode = null;
+let pointerPos = null;
+let isDragging = false;
+function edgeKey(a, b) {
+return a < b ? ${a}-${b} : ${b}-${a};
+}
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+// 畫所有邊
+graph.edges.forEach(([a, b]) => {
+const key = edgeKey(a, b);
+const done = visitedEdges.has(key);
+ctx.beginPath();
+ctx.moveTo(graph.nodes[a].x, graph.nodes[a].y);
+ctx.lineTo(graph.nodes[b].x, graph.nodes[b].y);
+ctx.strokeStyle = done ? '#10b981' : '#cbd5e1';
+ctx.lineWidth = done ? 9 : 7;
+ctx.lineCap = 'round';
+ctx.stroke();
+});
+// 拖曳橡皮筋線
+if (isDragging && currentNode !== null && pointerPos) {
+ctx.beginPath();
+ctx.moveTo(graph.nodes[currentNode].x, graph.nodes[currentNode].y);
+ctx.lineTo(pointerPos.x, pointerPos.y);
+ctx.strokeStyle = '#4f46e5';
+ctx.lineWidth = 5;
+ctx.setLineDash([6, 6]);
+ctx.stroke();
+ctx.setLineDash([]);
+}
+// 畫頂點
+graph.nodes.forEach((n, idx) => {
+const isCurrent = idx === currentNode;
+ctx.beginPath();
+ctx.arc(n.x, n.y, isCurrent ? 18 : 14, 0, Math.PI * 2);
+ctx.fillStyle = isCurrent ? '#f59e0b' : '#4f46e5';
+ctx.fill();
+ctx.lineWidth = 3;
+ctx.strokeStyle = '#ffffff';
+ctx.stroke();
+});
+}
+function tryMoveTo(pos) {
+if (currentNode === null) {
+// 尋找起點
+const hitIdx = graph.nodes.findIndex(n => Math.hypot(pos.x - n.x, pos.y - n.y) <= 28);
+if (hitIdx !== -1) currentNode = hitIdx;
+return;
+}
+// 檢查是否滑到相鄰頂點
+for (let i = 0; i < graph.nodes.length; i++) {
+if (i === currentNode) continue;
+if (Math.hypot(pos.x - graph.nodes[i].x, pos.y - graph.nodes[i].y) <= 28) {
+const hasEdge = graph.edges.some(([a, b]) => (a === currentNode && b === i) || (b === currentNode && a === i));
+const key = edgeKey(currentNode, i);
+if (hasEdge && !visitedEdges.has(key)) {
+visitedEdges.add(key);
+currentNode = i;
+draw();
+if (visitedEdges.size === graph.edges.length) {
+setTimeout(() => showWin('一筆畫破關！', '太聰明了！不重複一筆走完所有路線！'), 250);
+}
+}
+}
+}
+}
+bindCanvasEvents(
+(pos) => { isDragging = true; pointerPos = pos; tryMoveTo(pos); draw(); },
+(pos) => { if (!isDragging) return; pointerPos = pos; tryMoveTo(pos); draw(); },
+() => { isDragging = false; pointerPos = null; draw(); }
+);
+draw();
+}
+/* =========================================================
+4. 瞬間記憶臨摹 (倒數 5 秒隱藏題目，憑記憶連接基準點)
+========================================================= */
+function initMemoryGame() {
+gameTitleEl.textContent = '🧠 瞬間記憶臨摹';
+renderDifficultyControls(<button class="btn btn-outline" onclick="initCurrentGame()">👀 再看一次題目</button> <button class="btn btn-success" onclick="checkMemoryWin()">✨ 送出答案</button>);
+const easyPuzzles = [
+{
+nodes: [{x:250,y:150},{x:510,y:150},{x:250,y:350},{x:510,y:350},{x:380,y:250}],
+edges: [[0,1],[1,4],[4,2],[2,3]]
+},
+{
+nodes: [{x:380,y:90},{x:230,y:250},{x:530,y:250},{x:380,y:410}],
+edges: [[0,1],[1,2],[2,3],[3,0]]
+}
+];
+const hardPuzzles = [
+// 北斗七星星座連線
+{
+nodes: [
+{x:140,y:200},{x:240,y:160},{x:330,y:210},{x:430,y:250},
+{x:450,y:370},{x:600,y:360},{x:590,y:240},{x:310,y:350}
+],
+edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
+},
+// 3D 立體正方體透視
+{
+nodes: [
+{x:240,y:180},{x:420,y:180},{x:420,y:360},{x:240,y:360},
+{x:330,y:110},{x:510,y:110},{x:510,y:290}
+],
+edges: [[0,1],[1,2],[2,3],[3,0],[0,4],[4,5],[5,1],[5,6],[6,2]]
+}
+];
+const puzzle = difficulty === 'easy'
+? easyPuzzles[levelIndex % easyPuzzles.length]
+: hardPuzzles[levelIndex % hardPuzzles.length];
+let phase = 'memorize'; // 'memorize' | 'draw'
+let countdown = 5;
+let userEdges = new Set();
+let selectedNode = null;
+function edgeKey(a, b) { return a < b ? ${a}-${b} : ${b}-${a}; }
+gamePromptEl.textContent = 👀 請記住藍色的連線形狀！還有 ${countdown} 秒隱藏...;
+timerId = setInterval(() => {
+countdown--;
+if (countdown > 0) {
+gamePromptEl.textContent = 👀 請記住藍色的連線形狀！還有 ${countdown} 秒隱藏...;
+draw();
+} else {
+clearInterval(timerId);
+phase = 'draw';
+gamePromptEl.textContent = '✏️ 記憶時間到！請點擊兩個圓點之間，還原剛剛看到的連線！';
+draw();
+}
+}, 1000);
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+if (phase === 'memorize') {
+puzzle.edges.forEach(([a, b]) => {
+ctx.beginPath();
+ctx.moveTo(puzzle.nodes[a].x, puzzle.nodes[a].y);
+ctx.lineTo(puzzle.nodes[b].x, puzzle.nodes[b].y);
+ctx.strokeStyle = '#3b82f6';
+ctx.lineWidth = 7;
+ctx.lineCap = 'round';
+ctx.stroke();
+});
+} else {
+userEdges.forEach(key => {
+const [a, b] = key.split('-').map(Number);
+ctx.beginPath();
+ctx.moveTo(puzzle.nodes[a].x, puzzle.nodes[a].y);
+ctx.lineTo(puzzle.nodes[b].x, puzzle.nodes[b].y);
+ctx.strokeStyle = '#10b981';
+ctx.lineWidth = 7;
+ctx.lineCap = 'round';
+ctx.stroke();
+});
+}
+puzzle.nodes.forEach((n, idx) => {
+const isSel = idx === selectedNode;
+ctx.beginPath();
+ctx.arc(n.x, n.y, isSel ? 18 : 14, 0, Math.PI * 2);
+ctx.fillStyle = isSel ? '#f59e0b' : '#4f46e5';
+ctx.fill();
+ctx.lineWidth = 3;
+ctx.strokeStyle = '#ffffff';
+ctx.stroke();
+});
+}
+window.checkMemoryWin = function() {
+if (phase === 'memorize') return;
+const targetSet = new Set(puzzle.edges.map(([a, b]) => edgeKey(a, b)));
+if (userEdges.size === targetSet.size && [...targetSet].every(k => userEdges.has(k))) {
+showWin('超強記憶力！', '完全一模一樣！你的大腦就像照相機！');
+} else {
+alert('線條跟剛剛不太一樣喔，再想想看（再點一次相同的兩個點可以取消該條線）！');
+}
+};
+bindCanvasEvents(
+(pos) => {
+if (phase === 'memorize') return;
+const hitIdx = puzzle.nodes.findIndex(n => Math.hypot(pos.x - n.x, pos.y - n.y) <= 28);
+if (hitIdx !== -1) {
+if (selectedNode === null) {
+selectedNode = hitIdx;
+} else if (selectedNode === hitIdx) {
+selectedNode = null;
+} else {
+const key = edgeKey(selectedNode, hitIdx);
+if (userEdges.has(key)) userEdges.delete(key);
+else userEdges.add(key);
+selectedNode = null;
+}
+draw();
+}
+},
+() => {},
+() => {}
+);
+draw();
+}
+/* =========================================================
+5. 物理畫線滾球 (重力益智畫)
+========================================================= */
+function initPhysicsGame() {
+gameTitleEl.textContent = '⚽ 物理畫線滾球';
+renderDifficultyControls(<button class="btn btn-outline" onclick="clearPhysicsLines()">🗑 清除線條</button> <button class="btn btn-success" onclick="startPhysicsSim()">▶️ 放開小球！</button>);
+const easyStages = [
+{
+hint: '🟢 簡單模式：在畫布上畫出一座「斜坡橋樑」，讓紅球滾進綠色籃框！',
+ballStart: { x: 130, y: 110, r: 16 },
+goal: { x: 580, y: 370, w: 90, h: 65 },
+walls: [{ x: 80, y: 200, w: 140, h: 18 }]
+},
+{
+hint: '🟢 簡單模式：跨越中間的大峽谷，畫出安全的軌道把球送進籃框！',
+ballStart: { x: 120, y: 90, r: 16 },
+goal: { x: 600, y: 330, w: 90, h: 65 },
+walls: [{ x: 70, y: 170, w: 120, h: 18 }, { x: 340, y: 280, w: 60, h: 200 }]
+}
+];
+const hardStages = [
+{
+hint: '🔥 進階模式：避開中央高牆，設計「溜滑梯＋緩衝軌道」接住小球！',
+ballStart: { x: 110, y: 80, r: 16 },
+goal: { x: 610, y: 380, w: 85, h: 60 },
+walls: [
+{ x: 350, y: 120, w: 22, h: 250 },
+{ x: 480, y: 290, w: 120, h: 18 }
+]
+},
+{
+hint: '🔥 進階模式：Z字型落差挑戰！畫出兩段導引坡道讓球順利入籃！',
+ballStart: { x: 630, y: 80, r: 16 },
+goal: { x: 580, y: 390, w: 85, h: 60 },
+walls: [
+{ x: 300, y: 190, w: 380, h: 18 },
+{ x: 100, y: 320, w: 380, h: 18 }
+]
+}
+];
+const stage = difficulty === 'easy'
+? easyStages[levelIndex % easyStages.length]
+: hardStages[levelIndex % hardStages.length];
+gamePromptEl.textContent = stage.hint;
+let drawnLines = []; // array of segments {x1, y1, x2, y2}
+let lastPt = null;
+let isDrawing = false;
+let simRunning = false;
+let ball = { x: stage.ballStart.x, y: stage.ballStart.y, vx: 0, vy: 0, r: stage.ballStart.r };
+window.clearPhysicsLines = function() {
+simRunning = false;
+clearTimers();
+drawnLines = [];
+ball = { x: stage.ballStart.x, y: stage.ballStart.y, vx: 0, vy: 0, r: stage.ballStart.r };
+draw();
+};
+window.startPhysicsSim = function() {
+if (simRunning) return;
+ball = { x: stage.ballStart.x, y: stage.ballStart.y, vx: 0, vy: 0, r: stage.ballStart.r };
+simRunning = true;
+stepPhysics();
+};
+function allSegments() {
+const segs = [...drawnLines];
+stage.walls.forEach(w => {
+segs.push({ x1: w.x, y1: w.y, x2: w.x + w.w, y2: w.y });
+segs.push({ x1: w.x, y1: w.y + w.h, x2: w.x + w.w, y2: w.y + w.h });
+segs.push({ x1: w.x, y1: w.y, x2: w.x, y2: w.y + w.h });
+segs.push({ x1: w.x + w.w, y1: w.y, x2: w.x + w.w, y2: w.y + w.h });
+});
+return segs;
+}
+function stepPhysics() {
+if (!simRunning) return;
+// 子步進提高碰撞精準度
+const subSteps = 4;
+const gravity = 0.25 / subSteps;
+for (let s = 0; s < subSteps; s++) {
+ball.vy += gravity;
+ball.x += ball.vx / subSteps;
+ball.y += ball.vy / subSteps;
+// 線段碰撞偵測
+const segs = allSegments();
+for (const seg of segs) {
+const dx = seg.x2 - seg.x1;
+const dy = seg.y2 - seg.y1;
+const lenSq = dx * dx + dy * dy;
+if (lenSq === 0) continue;
+let t = ((ball.x - seg.x1) * dx + (ball.y - seg.y1) * dy) / lenSq;
+t = Math.max(0, Math.min(1, t));
+const closestX = seg.x1 + t * dx;
+const closestY = seg.y1 + t * dy;
+const distX = ball.x - closestX;
+const distY = ball.y - closestY;
+const dist = Math.hypot(distX, distY);
+const minDist = ball.r + 4;
+if (dist < minDist && dist > 0.001) {
+const nx = distX / dist;
+const ny = distY / dist;
+ball.x += nx * (minDist - dist);
+ball.y += ny * (minDist - dist);
+const dot = ball.vx * nx + ball.vy * ny;
+if (dot < 0) {
+const restitution = 0.35;
+ball.vx = (ball.vx - (1 + restitution) * dot * nx) * 0.985;
+ball.vy = (ball.vy - (1 + restitution) * dot * ny) * 0.985;
+}
+}
+}
+}
+draw();
+// 檢查是否掉進目標籃框
+const g = stage.goal;
+if (ball.x > g.x && ball.x < g.x + g.w && ball.y > g.y && ball.y < g.y + g.h) {
+simRunning = false;
+showWin('進球啦！物理小天才！', '你畫的軌道完美利用了重力把球送進目標！');
+return;
+}
+// 掉出邊界重置
+if (ball.y > canvas.height + 40 || ball.x < -40 || ball.x > canvas.width + 40) {
+simRunning = false;
+ball = { x: stage.ballStart.x, y: stage.ballStart.y, vx: 0, vy: 0, r: stage.ballStart.r };
+draw();
+return;
+}
+animFrameId = requestAnimationFrame(stepPhysics);
+}
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+// 畫障礙牆
+ctx.fillStyle = '#475569';
+stage.walls.forEach(w => {
+ctx.beginPath();
+ctx.roundRect(w.x, w.y, w.w, w.h, 6);
+ctx.fill();
+});
+// 畫玩家畫的線條
+ctx.strokeStyle = '#3b82f6';
+ctx.lineWidth = 8;
+ctx.lineCap = 'round';
+drawnLines.forEach(seg => {
+ctx.beginPath();
+ctx.moveTo(seg.x1, seg.y1);
+ctx.lineTo(seg.x2, seg.y2);
+ctx.stroke();
+});
+// 畫目標籃框
+const g = stage.goal;
+ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+ctx.fillRect(g.x, g.y, g.w, g.h);
+ctx.strokeStyle = '#10b981';
+ctx.lineWidth = 5;
+ctx.beginPath();
+ctx.moveTo(g.x, g.y);
+ctx.lineTo(g.x, g.y + g.h);
+ctx.lineTo(g.x + g.w, g.y + g.h);
+ctx.lineTo(g.x + g.w, g.y);
+ctx.stroke();
+ctx.fillStyle = '#059669';
+ctx.font = 'bold 14px sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText('🎯 目標區', g.x + g.w / 2, g.y + g.h / 2 + 5);
+// 畫紅球
+ctx.beginPath();
+ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+ctx.fillStyle = '#ef4444';
+ctx.fill();
+ctx.lineWidth = 3;
+ctx.strokeStyle = '#b91c1c';
+ctx.stroke();
+}
+bindCanvasEvents(
+(pos) => {
+if (simRunning) return;
+isDrawing = true;
+lastPt = pos;
+},
+(pos) => {
+if (!isDrawing || simRunning || !lastPt) return;
+if (Math.hypot(pos.x - lastPt.x, pos.y - lastPt.y) >= 6) {
+drawnLines.push({ x1: lastPt.x, y1: lastPt.y, x2: pos.x, y2: pos.y });
+lastPt = pos;
+draw();
+}
+},
+() => { isDrawing = false; lastPt = null; }
+);
+draw();
+}
+/* =========================================================
+6. 算式數字著色畫 (簡單: 10以內加減 / 進階: 小三乘法與兩位數加減)
+========================================================= */
+function initColorMathGame() {
+gameTitleEl.textContent = '🖍️ 算式數字著色畫';
+renderDifficultyControls(<button class="btn btn-outline" onclick="initCurrentGame()">🔄 重置顏色</button>);
+colorMathPaletteEl.style.display = 'flex';
+// 小火箭／太空船網格拼圖定義
+const easyPalette = [
+{ ans: 5, color: '#ef4444', name: '紅色' },
+{ ans: 8, color: '#facc15', name: '黃色' },
+{ ans: 10, color: '#3b82f6', name: '藍色' },
+{ ans: 3, color: '#10b981', name: '綠色' }
+];
+const hardPalette = [
+{ ans: 12, color: '#ef4444', name: '紅色' },
+{ ans: 24, color: '#facc15', name: '黃色' },
+{ ans: 18, color: '#3b82f6', name: '藍色' },
+{ ans: 30, color: '#10b981', name: '綠色' }
+];
+const palette = difficulty === 'easy' ? easyPalette : hardPalette;
+gamePromptEl.textContent = difficulty === 'easy'
+? '🟢 簡單模式：先點下方顏色桶，再點擊答案相同的算式格子上色！'
+: '🔥 進階模式（小三程度）：算出九九乘法與兩位數加減的答案，幫火箭塗上正確顏色！';
+// 建立幾何區塊（火箭與星空）
+const regions = difficulty === 'easy' ? [
+{ path: [[380,50],[440,140],[320,140]], expr: '2+3', ans: 5, cx: 380, cy: 112 },
+{ path: [[320,140],[440,140],[440,260],[320,260]], expr: '4+4', ans: 8, cx: 380, cy: 200 },
+{ path: [[320,260],[440,260],[440,360],[320,360]], expr: '6+4', ans: 10, cx: 380, cy: 310 },
+{ path: [[320,270],[250,360],[320,360]], expr: '5-2', ans: 3, cx: 295, cy: 332 },
+{ path: [[440,270],[510,360],[440,360]], expr: '1+2', ans: 3, cx: 465, cy: 332 },
+{ path: [[340,360],[420,360],[380,440]], expr: '9-4', ans: 5, cx: 380, cy: 392 }
+] : [
+{ path: [[380,45],[445,135],[315,135]], expr: '3×4', ans: 12, cx: 380, cy: 108 },
+{ path: [[315,135],[445,135],[445,245],[315,245]], expr: '4×6', ans: 24, cx: 380, cy: 190 },
+{ path: [[315,245],[445,245],[445,355],[315,355]], expr: '3×6', ans: 18, cx: 380, cy: 300 },
+{ path: [[315,260],[240,355],[315,355]], expr: '5×6', ans: 30, cx: 290, cy: 325 },
+{ path: [[445,260],[520,355],[445,355]], expr: '18+12', ans: 30, cx: 470, cy: 325 },
+{ path: [[335,355],[425,355],[380,445]], expr: '20-8', ans: 12, cx: 380, cy: 390 },
+{ path: [[150,120],[185,155],[150,190],[115,155]], expr: '3×8', ans: 24, cx: 150, cy: 155 },
+{ path: [[610,160],[645,195],[610,230],[575,195]], expr: '2×9', ans: 18, cx: 610, cy: 195 }
+];
+regions.forEach(r => r.filledColor = null);
+let selectedBucket = palette[0];
+function renderPalette() {
+colorMathPaletteEl.innerHTML = palette.map((b, idx) => <div class="math-bucket ${b.ans === selectedBucket.ans ? 'active' : ''}" style="background:${b.color}; color:${b.color === '#facc15' ? '#1e293b' : '#ffffff'};" onclick="selectMathBucket(${idx})"> 🪣 答案 = ${b.ans} </div>).join('');
+}
+window.selectMathBucket = function(idx) {
+selectedBucket = palette[idx];
+renderPalette();
+};
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+regions.forEach(r => {
+ctx.beginPath();
+ctx.moveTo(r.path[0][0], r.path[0][1]);
+for (let i = 1; i < r.path.length; i++) ctx.lineTo(r.path[i][0], r.path[i][1]);
+ctx.closePath();
+ctx.fillStyle = r.filledColor || '#f8fafc';
+ctx.fill();
+ctx.lineWidth = 3;
+ctx.strokeStyle = '#334155';
+ctx.stroke();
+// 顯示算式文字
+ctx.fillStyle = r.filledColor && r.filledColor !== '#facc15' ? '#ffffff' : '#1e293b';
+ctx.font = 'bold 17px sans-serif';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText(r.expr, r.cx, r.cy);
+});
+}
+function pointInPoly(pt, vs) {
+let inside = false;
+for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
+const xi = vs[i][0], yi = vs[i][1];
+const xj = vs[j][0], yj = vs[j][1];
+const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+(pt.x < (xj - xi) * (pt.y - yi) / (yj - yi) + xi);
+if (intersect) inside = !inside;
+}
+return inside;
+}
+bindCanvasEvents(
+(pos) => {
+for (const r of regions) {
+if (pointInPoly(pos, r.path)) {
+if (r.ans === selectedBucket.ans) {
+r.filledColor = selectedBucket.color;
+draw();
+if (regions.every(reg => reg.filledColor !== null)) {
+setTimeout(() => showWin('色彩小畫家過關！', '每一道算式都算對，火箭塗色完成囉！'), 250);
+}
+} else {
+alert(算算看：${r.expr} 的答案不是 ${selectedBucket.ans} 喔，換另一個顏色桶試試看！);
+}
+break;
+}
+}
+},
+() => {},
+() => {}
+);
+renderPalette();
+draw();
+}
+/* =========================================================
+7. 隱藏圖形找一找 (幾何網格拆解)
+========================================================= */
+function initHiddenShapeGame() {
+gameTitleEl.textContent = '🔍 隱藏圖形找一找';
+renderDifficultyControls(<button class="btn btn-outline" onclick="initCurrentGame()">🔄 重選線段</button>);
+// 交錯三角/六邊形網格頂點
+const cx = 380, cy = 250, R = 140;
+const hexPts = [];
+for (let i = 0; i < 6; i++) {
+const ang = (Math.PI / 3) * i - Math.PI / 2;
+hexPts.push({ x: Math.round(cx + R * Math.cos(ang)), y: Math.round(cy + R * Math.sin(ang)) });
+}
+const nodes = [
+{ x: cx, y: cy }, // 0 中心
+...hexPts         // 1~6 外圈六頂點
+];
+// 網格所有可能連線
+const gridEdges = [
+[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],
+[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],
+[1,3],[3,5],[5,1],[2,4],[4,6],[6,2]
+];
+const puzzles = difficulty === 'easy' ? [
+{
+prompt: '🟢 簡單模式：請點擊網格線段，找出並點亮一個【菱形】（由 4 條等長邊組成）！',
+targetEdges: [[0,1],[1,2],[2,3],[3,0]]
+},
+{
+prompt: '🟢 簡單模式：請找出並點亮一個【等腰梯形】（上短下長共 4 條邊）！',
+targetEdges: [[6,1],[1,2],[2,5],[5,6]]
+}
+] : [
+{
+prompt: '🔥 進階模式（小六幾何）：請在複雜星芒中找出並點亮一個【正六邊形】外框！',
+targetEdges: [[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]
+},
+{
+prompt: '🔥 進階模式（小六幾何）：請拆解並點亮隱藏在裡面的【大六芒星（兩個交疊正三角形）】！',
+targetEdges: [[1,3],[3,5],[5,1],[2,4],[4,6],[6,2]]
+}
+];
+const puzzle = puzzles[levelIndex % puzzles.length];
+gamePromptEl.textContent = puzzle.prompt;
+let selectedEdges = new Set();
+function edgeKey(a, b) { return a < b ? ${a}-${b} : ${b}-${a}; }
+const targetSet = new Set(puzzle.targetEdges.map(([a, b]) => edgeKey(a, b)));
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+// 畫全部底層網格線
+gridEdges.forEach(([a, b]) => {
+const key = edgeKey(a, b);
+const active = selectedEdges.has(key);
+ctx.beginPath();
+ctx.moveTo(nodes[a].x, nodes[a].y);
+ctx.lineTo(nodes[b].x, nodes[b].y);
+ctx.strokeStyle = active ? '#f59e0b' : '#cbd5e1';
+ctx.lineWidth = active ? 9 : 5;
+ctx.lineCap = 'round';
+ctx.stroke();
+});
+// 畫頂點
+nodes.forEach(n => {
+ctx.beginPath();
+ctx.arc(n.x, n.y, 7, 0, Math.PI * 2);
+ctx.fillStyle = '#475569';
+ctx.fill();
+});
+}
+function distToSegment(p, v, w) {
+const l2 = (v.x - w.x)  2 + (v.y - w.y)  2;
+if (l2 === 0) return Math.hypot(p.x - v.x, p.y - v.y);
+let t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
+t = Math.max(0, Math.min(1, t));
+return Math.hypot(p.x - (v.x + t * (w.x - v.x)), p.y - (v.y + t * (w.y - v.y)));
+}
+bindCanvasEvents(
+(pos) => {
+let bestEdge = null;
+let bestDist = 18;
+gridEdges.forEach(([a, b]) => {
+const d = distToSegment(pos, nodes[a], nodes[b]);
+if (d < bestDist) {
+bestDist = d;
+bestEdge = edgeKey(a, b);
+}
+});
+if (bestEdge) {
+if (selectedEdges.has(bestEdge)) selectedEdges.delete(bestEdge);
+else selectedEdges.add(bestEdge);
+draw();
+if (selectedEdges.size === targetSet.size && [...targetSet].every(k => selectedEdges.has(k))) {
+setTimeout(() => showWin('火眼金睛破關！', '你成功從複雜線條中拆解出目標幾何圖形！'), 250);
+}
+}
+},
+() => {},
+() => {}
+);
+draw();
+}
+/* =========================================================
+8. 曼陀羅萬花筒畫布 (藝術創作類)
+========================================================= */
+function initMandalaGame() {
+gameTitleEl.textContent = '❄️ 曼陀羅萬花筒畫布';
+gamePromptEl.textContent = '✨ 在畫布上隨意揮灑，自動生成對稱雪花與萬花筒圖騰！';
+gameControlsEl.innerHTML = <button class="btn btn-outline" onclick="undoMandala()">↩ 復原</button> <button class="btn btn-outline" onclick="clearMandala()">🗑 清空</button> <button class="btn btn-success" onclick="downloadCanvas('我的曼陀羅作品.png')">💾 下載作品</button>;
+artToolbarEl.style.display = 'flex';
+let slices = 8;
+let color = '#6366f1';
+let rainbowMode = true;
+let hue = 0;
+let brushSize = 4;
+let history = [];
+const colors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#06b6d4', '#8b5cf6', '#1e293b'];
+function renderToolbar() {
+artToolbarEl.innerHTML = <div class="tool-section"> <strong>鏡像等份：</strong> <button class="btn btn-outline ${slices === 6 ? 'active' : ''}" onclick="setMandalaSlices(6)">6 份</button> <button class="btn btn-outline ${slices === 8 ? 'active' : ''}" onclick="setMandalaSlices(8)">8 份</button> <button class="btn btn-outline ${slices === 12 ? 'active' : ''}" onclick="setMandalaSlices(12)">12 份</button> </div> <div class="tool-section"> <strong>顏色：</strong> <button class="btn btn-outline ${rainbowMode ? 'active' : ''}" onclick="setMandalaRainbow(true)">🌈 彩虹漸層</button> ${colors.map(c =>).join('')} </div> <div class="tool-section"> <strong>粗細：</strong> <input type="range" min="2" max="16" value="${brushSize}" onchange="setMandalaSize(this.value)" /> </div> ;
+}
+window.setMandalaSlices = (n) => { slices = n; renderToolbar(); };
+window.setMandalaRainbow = (v) => { rainbowMode = v; renderToolbar(); };
+window.setMandalaColor = (c) => { rainbowMode = false; color = c; renderToolbar(); };
+window.setMandalaSize = (s) => { brushSize = Number(s); };
+window.undoMandala = () => {
+if (history.length > 0) {
+ctx.putImageData(history.pop(), 0, 0);
+}
+};
+window.clearMandala = () => {
+saveState();
+ctx.fillStyle = '#0f172a';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+drawGuides();
+};
+function saveState() {
+if (history.length > 20) history.shift();
+history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+}
+function drawGuides() {
+const cx = canvas.width / 2, cy = canvas.height / 2;
+ctx.save();
+ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+ctx.lineWidth = 1;
+for (let i = 0; i < slices; i++) {
+const ang = (Math.PI * 2 / slices) * i;
+ctx.beginPath();
+ctx.moveTo(cx, cy);
+ctx.lineTo(cx + Math.cos(ang) * 400, cy + Math.sin(ang) * 400);
+ctx.stroke();
+}
+ctx.restore();
+}
+// 深色星空底色讓螢光與彩虹更亮眼
+ctx.fillStyle = '#0f172a';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+drawGuides();
+let isDrawing = false;
+let lastPt = null;
+bindCanvasEvents(
+(pos) => { saveState(); isDrawing = true; lastPt = pos; },
+(pos) => {
+if (!isDrawing || !lastPt) return;
+const cx = canvas.width / 2, cy = canvas.height / 2;
+const strokeColor = rainbowMode ? hsl(${hue}, 90%, 60%) : color;
+hue = (hue + 3) % 360;
+ctx.strokeStyle = strokeColor;
+ctx.lineWidth = brushSize;
+ctx.lineCap = 'round';
+for (let i = 0; i < slices; i++) {
+const angle = (Math.PI * 2 / slices) * i;
+ctx.save();
+ctx.translate(cx, cy);
+ctx.rotate(angle);
+// 正向繪製
+ctx.beginPath();
+ctx.moveTo(lastPt.x - cx, lastPt.y - cy);
+ctx.lineTo(pos.x - cx, pos.y - cy);
+ctx.stroke();
+// 鏡像翻轉繪製
+ctx.scale(1, -1);
+ctx.beginPath();
+ctx.moveTo(lastPt.x - cx, lastPt.y - cy);
+ctx.lineTo(pos.x - cx, pos.y - cy);
+ctx.stroke();
+ctx.restore();
+}
+lastPt = pos;
+},
+() => { isDrawing = false; lastPt = null; }
+);
+renderToolbar();
+}
+/* =========================================================
+9. 超級小畫家 (復原、重做、粗細、顏色、各種線條與形狀)
+========================================================= */
+function initPaintGame() {
+gameTitleEl.textContent = '🖌️ 超級小畫家';
+gamePromptEl.textContent = '🎨 自由發揮創意！支援復原/重做、多款筆刷線條與幾何形狀工具！';
+gameControlsEl.innerHTML = <button class="btn btn-outline" onclick="paintUndo()">↩ 復原上一步</button> <button class="btn btn-outline" onclick="paintRedo()">↪ 重做</button> <button class="btn btn-outline" onclick="paintClear()">🗑 全部清空</button> <button class="btn btn-success" onclick="downloadCanvas('我的小畫家作品.png')">💾 下載圖片</button>;
+artToolbarEl.style.display = 'flex';
+let tool = 'pen'; // pen | dashed | highlighter | spray | eraser | line | rect | circle | triangle | star
+let fillShape = false;
+let color = '#1e293b';
+let lineWidth = 5;
+let undoStack = [];
+let redoStack = [];
+const presetColors = ['#1e293b', '#ef4444', '#f97316', '#facc15', '#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899', '#854d0e'];
+function renderToolbar() {
+artToolbarEl.innerHTML = <div class="tool-section"> <strong>筆刷與線條：</strong> <button class="btn btn-outline ${tool === 'pen' ? 'active' : ''}" onclick="setPaintTool('pen')">✏️ 實線筆</button> <button class="btn btn-outline ${tool === 'dashed' ? 'active' : ''}" onclick="setPaintTool('dashed')">┄ 虛線筆</button> <button class="btn btn-outline ${tool === 'highlighter' ? 'active' : ''}" onclick="setPaintTool('highlighter')">🖍️ 螢光筆</button> <button class="btn btn-outline ${tool === 'spray' ? 'active' : ''}" onclick="setPaintTool('spray')">💨 噴槍</button> <button class="btn btn-outline ${tool === 'eraser' ? 'active' : ''}" onclick="setPaintTool('eraser')">🧽 橡皮擦</button> </div> <div class="tool-section"> <strong>幾何形狀：</strong> <button class="btn btn-outline ${tool === 'line' ? 'active' : ''}" onclick="setPaintTool('line')">📏 直線</button> <button class="btn btn-outline ${tool === 'rect' ? 'active' : ''}" onclick="setPaintTool('rect')">⬜ 矩形</button> <button class="btn btn-outline ${tool === 'circle' ? 'active' : ''}" onclick="setPaintTool('circle')">⭕ 圓形</button> <button class="btn btn-outline ${tool === 'triangle' ? 'active' : ''}" onclick="setPaintTool('triangle')">🔺 三角形</button> <button class="btn btn-outline ${tool === 'star' ? 'active' : ''}" onclick="setPaintTool('star')">⭐ 星形</button> <button class="btn btn-outline ${fillShape ? 'active' : ''}" onclick="toggleFillShape()">${fillShape ? '⬛ 實心填滿' : '🔲 空心框線'}</button> </div> <div class="tool-section"> <strong>顏色：</strong> ${presetColors.map(c =>).join('')} <input type="color" value="${color}" onchange="setPaintColor(this.value)" title="自訂顏色" style="width:32px;height:32px;border:none;cursor:pointer;" /> <strong style="margin-left:8px;">粗細 (${lineWidth}px)：</strong> <input type="range" min="1" max="36" value="${lineWidth}" oninput="setPaintWidth(this.value)" /> </div> ;
+}
+window.setPaintTool = (t) => { tool = t; renderToolbar(); };
+window.toggleFillShape = () => { fillShape = !fillShape; renderToolbar(); };
+window.setPaintColor = (c) => { color = c; renderToolbar(); };
+window.setPaintWidth = (w) => { lineWidth = Number(w); renderToolbar(); };
+function pushUndo() {
+if (undoStack.length > 25) undoStack.shift();
+undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+redoStack = [];
+}
+window.paintUndo = () => {
+if (undoStack.length === 0) return;
+redoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+ctx.putImageData(undoStack.pop(), 0, 0);
+};
+window.paintRedo = () => {
+if (redoStack.length === 0) return;
+undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+ctx.putImageData(redoStack.pop(), 0, 0);
+};
+window.paintClear = () => {
+pushUndo();
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+};
+// 初始化白底畫布
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+let isDrawing = false;
+let startPt = null;
+let lastPt = null;
+let snapshot = null;
+function drawStar(cx, cy, spikes, outerR, innerR) {
+let rot = Math.PI / 2 * 3;
+let step = Math.PI / spikes;
+ctx.beginPath();
+ctx.moveTo(cx, cy - outerR);
+for (let i = 0; i < spikes; i++) {
+ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+rot += step;
+ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+rot += step;
+}
+ctx.closePath();
+}
+function renderShapePreview(curr) {
+ctx.putImageData(snapshot, 0, 0);
+ctx.save();
+ctx.strokeStyle = color;
+ctx.fillStyle = color;
+ctx.lineWidth = lineWidth;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+const w = curr.x - startPt.x;
+const h = curr.y - startPt.y;
+if (tool === 'line') {
+ctx.beginPath();
+ctx.moveTo(startPt.x, startPt.y);
+ctx.lineTo(curr.x, curr.y);
+ctx.stroke();
+} else if (tool === 'rect') {
+if (fillShape) ctx.fillRect(startPt.x, startPt.y, w, h);
+else ctx.strokeRect(startPt.x, startPt.y, w, h);
+} else if (tool === 'circle') {
+const r = Math.hypot(w, h);
+ctx.beginPath();
+ctx.arc(startPt.x, startPt.y, r, 0, Math.PI * 2);
+fillShape ? ctx.fill() : ctx.stroke();
+} else if (tool === 'triangle') {
+ctx.beginPath();
+ctx.moveTo(startPt.x + w / 2, startPt.y);
+ctx.lineTo(startPt.x, startPt.y + h);
+ctx.lineTo(startPt.x + w, startPt.y + h);
+ctx.closePath();
+fillShape ? ctx.fill() : ctx.stroke();
+} else if (tool === 'star') {
+const r = Math.hypot(w, h);
+drawStar(startPt.x, startPt.y, 5, r, r * 0.45);
+fillShape ? ctx.fill() : ctx.stroke();
+}
+ctx.restore();
+}
+bindCanvasEvents(
+(pos) => {
+pushUndo();
+isDrawing = true;
+startPt = pos;
+lastPt = pos;
+snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+},
+(pos) => {
+if (!isDrawing) return;
+if (['line', 'rect', 'circle', 'triangle', 'star'].includes(tool)) {
+renderShapePreview(pos);
+return;
+}
+ctx.save();
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+if (tool === 'eraser') {
+ctx.strokeStyle = '#ffffff';
+ctx.lineWidth = lineWidth * 2;
+ctx.beginPath();
+ctx.moveTo(lastPt.x, lastPt.y);
+ctx.lineTo(pos.x, pos.y);
+ctx.stroke();
+} else if (tool === 'pen') {
+ctx.strokeStyle = color;
+ctx.lineWidth = lineWidth;
+ctx.beginPath();
+ctx.moveTo(lastPt.x, lastPt.y);
+ctx.lineTo(pos.x, pos.y);
+ctx.stroke();
+} else if (tool === 'dashed') {
+ctx.strokeStyle = color;
+ctx.lineWidth = lineWidth;
+ctx.setLineDash([lineWidth * 2, lineWidth * 2]);
+ctx.beginPath();
+ctx.moveTo(lastPt.x, lastPt.y);
+ctx.lineTo(pos.x, pos.y);
+ctx.stroke();
+} else if (tool === 'highlighter') {
+ctx.strokeStyle = color;
+ctx.globalAlpha = 0.25;
+ctx.lineWidth = lineWidth * 2.5;
+ctx.beginPath();
+ctx.moveTo(lastPt.x, lastPt.y);
+ctx.lineTo(pos.x, pos.y);
+ctx.stroke();
+} else if (tool === 'spray') {
+ctx.fillStyle = color;
+const density = lineWidth * 4;
+const radius = lineWidth * 2;
+for (let i = 0; i < density; i++) {
+const offsetX = (Math.random() - 0.5) * radius * 2;
+const offsetY = (Math.random() - 0.5) * radius * 2;
+if (offsetX * offsetX + offsetY * offsetY <= radius * radius) {
+ctx.fillRect(pos.x + offsetX, pos.y + offsetY, 1.5, 1.5);
+}
+}
+}
+ctx.restore();
+lastPt = pos;
+},
+() => { isDrawing = false; startPt = null; lastPt = null; }
+);
+renderToolbar();
+}
+// 下載畫布為 PNG
+window.downloadCanvas = function(filename) {
+const link = document.createElement('a');
+link.download = filename;
+link.href = canvas.toDataURL('image/png');
+link.click();
+};
