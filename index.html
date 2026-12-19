@@ -1,1419 +1,1675 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>9 合 1 創意畫畫遊樂場（紙本蠟筆版）</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      background-color: #fbf5e6;
-      color: #2f2a24;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    /* Paper & crayon texture overlay (no blur) */
-    .paper-bg {
-      background-color: #fbf5e6;
-      background-image:
-        radial-gradient(rgba(120, 95, 60, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(180, 140, 90, 0.06) 1px, transparent 0),
-        linear-gradient(180deg, #fdf9ef 0%, #f6edd8 100%);
-      background-size: 22px 22px, 37px 37px, 100% 100%;
-      background-position: 0 0, 11px 17px, 0 0;
-    }
-    .crayon-card {
-      background: #fffdf7;
-      border: 3px solid #3d352e;
-      border-radius: 26px 22px 28px 24px / 24px 28px 22px 26px;
-      box-shadow: 5px 6px 0 rgba(61, 53, 46, 0.16);
-    }
-    .crayon-btn {
-      border: 2.5px solid #3d352e;
-      border-radius: 18px 15px 19px 16px / 16px 19px 15px 18px;
-      box-shadow: 3px 4px 0 rgba(61, 53, 46, 0.18);
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
-    }
-    .crayon-btn:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 rgba(61, 53, 46, 0.22); }
-    .crayon-btn:active { transform: translateY(2px); box-shadow: 1px 2px 0 rgba(61, 53, 46, 0.16); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>9 合 1 創意畫畫遊樂場</title>
+<style>
+  :root {
+    --paper: #fbf5e6;
+    --paper-2: #f4ebd2;
+    --ink: #2b2723;
+    --ink-soft: #6a6156;
+    --crayon-border: #3a332d;
+    --accent-coral: #e56b52;
+    --accent-teal: #2e8f83;
+    --accent-blue: #3b6ea5;
+    --accent-gold: #e0a126;
+    --accent-plum: #7d5ba6;
+    --accent-green: #4c9a57;
+    --shadow-crayon: 4px 5px 0px #3a332d;
+    --shadow-soft: 0 6px 18px rgba(43, 39, 35, 0.12);
+    --radius: 18px;
+  }
 
-    .game-card {
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background-image:
+      radial-gradient(rgba(58, 51, 45, 0.05) 1px, transparent 0),
+      radial-gradient(rgba(180, 145, 95, 0.07) 1px, transparent 0),
+      linear-gradient(180deg, #fcf8ee 0%, #f5ebd2 100%);
+    background-size: 22px 22px, 37px 37px, 100% 100%;
+    background-position: 0 0, 11px 17px, 0 0;
+  }
+
+  /* Paper crayon border utility */
+  .crayon-card {
+    background: var(--paper);
+    border: 2.5px solid var(--crayon-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-crayon);
+    position: relative;
+  }
+  .crayon-btn {
+    border: 2.5px solid var(--crayon-border);
+    border-radius: 14px;
+    background: #fffdf7;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 14px;
+    cursor: pointer;
+    box-shadow: 2px 3px 0 var(--crayon-border);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+  }
+  .crayon-btn:hover { background: #fff6df; }
+  .crayon-btn:active {
+    transform: translate(2px, 3px);
+    box-shadow: 0 0 0 var(--crayon-border);
+  }
+  .crayon-btn.active {
+    background: var(--accent-gold);
+    color: #1f1a14;
+  }
+  .crayon-btn.primary {
+    background: var(--accent-teal);
+    color: #fff;
+  }
+  .crayon-btn.coral {
+    background: var(--accent-coral);
+    color: #fff;
+  }
+  .crayon-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(251, 245, 230, 0.94);
+    border-bottom: 2.5px solid var(--crayon-border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 0.5px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 2.5px solid var(--crayon-border);
+    background: #ffd166;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 2px 2px 0 var(--crayon-border);
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-status {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--crayon-border);
+    background: var(--paper-2);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Lobby */
+  main.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 0 12px;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .lobby-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    padding: 18px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .game-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 7px 0 var(--crayon-border);
+  }
+  .game-card .icon-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .game-icon {
+    font-size: 34px;
+    line-height: 1;
+  }
+  .game-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1.8px solid var(--crayon-border);
+    background: #fff8e4;
+  }
+  .game-name {
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .game-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .progress-bar {
+    height: 10px;
+    border-radius: 999px;
+    border: 2px solid var(--crayon-border);
+    background: #efe4c8;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent-teal);
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Game Stage */
+  #stageView {
+    display: none;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 16px 36px;
+  }
+  .stage-layout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .stage-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .stage-info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .canvas-wrap {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  canvas#gameCanvas {
+    width: 100%;
+    max-width: 820px;
+    aspect-ratio: 4 / 3;
+    border: 2.5px solid var(--crayon-border);
+    border-radius: 14px;
+    background: #fffdf8;
+    touch-action: none;
+    cursor: crosshair;
+    display: block;
+  }
+  .sub-controls {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .palette-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2.5px solid var(--crayon-border);
+    cursor: pointer;
+    box-shadow: 1px 2px 0 var(--crayon-border);
+    transition: transform 0.1s ease;
+  }
+  .swatch.selected {
+    transform: scale(1.18);
+    outline: 3px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  /* Non-blocking side/bottom celebration drawer (NO backdrop, NO blur!) */
+  .celebration-drawer {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    z-index: 45;
+    padding: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    animation: slideIn 0.25s ease-out;
+  }
+  .celebration-drawer.open { display: flex; }
+  .celebration-drawer.collapsed .drawer-body { display: none; }
+  @keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 900;
+    font-size: 16px;
+  }
+  .drawer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .drawer-actions .full { grid-column: 1 / -1; }
+
+  /* Confetti canvas (pointer-events none, no blur) */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  .hint-banner {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-coral);
+    min-height: 20px;
+  }
+  @media (max-width: 900px) {
+    .celebration-drawer {
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      width: auto;
     }
-    .game-card:hover {
-      transform: translateY(-5px) rotate(-0.5deg);
-      box-shadow: 7px 9px 0 rgba(61, 53, 46, 0.22);
-    }
-    .canvas-touch {
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    @keyframes crayonShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake { animation: crayonShake 0.32s ease; }
-    @keyframes slideInSide {
-      from { transform: translateX(110%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    @keyframes slideInBottom {
-      from { transform: translateY(110%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .drawer-enter {
-      animation: slideInBottom 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @media (min-width: 768px) {
-      .drawer-enter {
-        animation: slideInSide 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-    }
-  </style>
-</head>
-<body class="paper-bg pb-12">
+  }
+</style>
+<script type="text/javascript" nonce="474cda652adb4c00bd3db5d9594" src="//local.adguard.org?ts=1797691358729&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAzY2VkNGY5MzdjM2E5ODViMDAwNjYyZmU4NjUyZThjZTA3ZjU0MTQ0NzczNjYwNzASCxIHEJHJu7n6FxgB%26filename%3Dindex.html%26opi%3D103135050%26authuser%3D1&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="474cda652adb4c00bd3db5d9594" src="//local.adguard.org?ts=1797691358729&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.d9TWnTCIRhy8r2qekCCpLw&amp;type=user-script"></script></head>
+<body>
+<canvas id="confettiCanvas"></canvas>
 
-  <!-- Non-blocking Paper Confetti Canvas -->
-  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40 w-full h-full"></canvas>
-
-  <!-- Floating Toast -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 crayon-btn bg-[#3d352e] text-[#fffdf7] font-bold text-sm sm:text-base pointer-events-none opacity-0 transition-all duration-250"></div>
-
-  <!-- Main Shell -->
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
-
-    <!-- LOBBY -->
-    <section id="lobby-view" class="space-y-6">
-      <header class="crayon-card p-5 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="text-center md:text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fde68a] border-2 border-[#3d352e] text-xs sm:text-sm font-black mb-2">
-            <span>🖍️ 紙本蠟筆質感</span>
-            <span>•</span>
-            <span>280 關隨機抽題</span>
-            <span>•</span>
-            <span>離線單檔</span>
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-[#2f2a24]">
-            9 合 1 創意畫畫遊樂場
-          </h1>
-          <p class="text-[#5c5349] mt-1 text-sm sm:text-base font-bold">
-            免分年級自由選關！通關後作品不會被遮住，可在側邊欣賞、存圖或繼續塗鴉。
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <button id="lobby-sound-btn" class="crayon-btn px-4 py-2.5 bg-[#dbeafe] text-[#1e3a8a] font-black text-sm flex items-center gap-1.5">
-            <span class="sound-icon">🔊</span><span class="sound-label">音效：開</span>
-          </button>
-          <button id="reset-save-btn" class="crayon-btn px-4 py-2.5 bg-[#fee2e2] text-[#991b1b] font-black text-sm">
-            🧹 重置存檔
-          </button>
-        </div>
-      </header>
-
-      <div>
-        <div class="flex items-center gap-2 mb-3 px-1">
-          <span class="text-2xl">🧩</span>
-          <h2 class="text-xl sm:text-2xl font-black">益智解謎與數學邏輯類</h2>
-          <span class="px-2.5 py-0.5 rounded-full bg-[#ede9fe] border-2 border-[#3d352e] text-xs font-black">各 20 關 × 雙難度</span>
-        </div>
-        <div id="puzzle-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-      </div>
-
-      <div>
-        <div class="flex items-center gap-2 mb-3 px-1">
-          <span class="text-2xl">🎨</span>
-          <h2 class="text-xl sm:text-2xl font-black">自由藝術創作類</h2>
-          <span class="px-2.5 py-0.5 rounded-full bg-[#fce7f3] border-2 border-[#3d352e] text-xs font-black">2 款畫布</span>
-        </div>
-        <div id="art-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- GAME VIEW -->
-    <section id="game-view" class="hidden space-y-4">
-      <!-- Top Control Bar -->
-      <div class="crayon-card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button id="back-home-btn" class="crayon-btn px-3.5 py-2 bg-[#fef3c7] font-black text-sm flex items-center gap-1">
-            <span>🏠</span><span>回大廳</span>
-          </button>
-          <div>
-            <h2 id="game-title" class="text-lg sm:text-2xl font-black leading-tight"></h2>
-            <div id="puzzle-meta" class="flex flex-wrap items-center gap-2 mt-0.5 text-xs font-black text-[#5c5349]">
-              <span id="level-badge" class="px-2 py-0.5 rounded-full bg-[#e0f2fe] border border-[#3d352e]">第 1 / 20 關</span>
-              <span id="status-badge" class="px-2 py-0.5 rounded-full bg-[#f1f5f9] border border-[#3d352e]">未通關</span>
-            </div>
-          </div>
-        </div>
-
-        <div id="puzzle-controls" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <div class="flex items-center bg-[#f3ead8] p-1 rounded-2xl border-2 border-[#3d352e]">
-            <button data-diff="easy" class="diff-btn px-3 py-1 rounded-xl text-xs sm:text-sm font-black">🟢 簡單</button>
-            <button data-diff="hard" class="diff-btn px-3 py-1 rounded-xl text-xs sm:text-sm font-black">🔥 進階</button>
-          </div>
-          <button id="shuffle-btn" class="crayon-btn px-3 py-1.5 bg-[#e0e7ff] text-[#3730a3] font-black text-xs sm:text-sm">🔀 換一題/洗牌</button>
-          <button id="hint-btn" class="crayon-btn px-3 py-1.5 bg-[#fef08a] text-[#854d0e] font-black text-xs sm:text-sm">💡 提示線</button>
-          <button id="skip-btn" class="crayon-btn px-3 py-1.5 bg-[#ffedd5] text-[#9a3412] font-black text-xs sm:text-sm">⏭️ 跳過</button>
-          <button id="game-sound-btn" class="crayon-btn px-3 py-1.5 bg-[#dbeafe] font-black text-xs sm:text-sm">
-            <span class="sound-icon">🔊</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Stage -->
-      <div id="game-stage" class="crayon-card p-4 sm:p-6 min-h-[540px] flex flex-col"></div>
-    </section>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">🖍️</div>
+    <span>9 合 1 創意畫畫遊樂場</span>
   </div>
+  <div class="toolbar-group" id="lobbyToolbar">
+    <span class="pill-status" id="totalProgressPill">總進度 0 / 280</span>
+    <button class="crayon-btn" id="btnSoundLobby" type="button">🔊 音效開</button>
+    <button class="crayon-btn" id="btnResetSave" type="button">🗑️ 重置存檔</button>
+  </div>
+  <div class="toolbar-group" id="gameToolbar" style="display:none;">
+    <button class="crayon-btn" id="btnBackLobby" type="button">🏠 大廳</button>
+    <button class="crayon-btn active" id="btnDiffEasy" type="button">🟢 簡單</button>
+    <button class="crayon-btn" id="btnDiffHard" type="button">🔥 進階</button>
+    <button class="crayon-btn" id="btnShuffle" type="button">🔀 換一題</button>
+    <button class="crayon-btn" id="btnHint" type="button">💡 提示線</button>
+    <button class="crayon-btn" id="btnSkip" type="button">⏭️ 跳過</button>
+    <button class="crayon-btn" id="btnSoundGame" type="button">🔊</button>
+  </div>
+</header>
 
-  <!-- Non-blocking Side / Bottom Celebration Drawer (NO backdrop, NO blur) -->
-  <aside id="win-drawer" class="drawer-enter hidden fixed bottom-4 right-4 left-4 md:left-auto md:top-24 md:bottom-auto md:w-80 z-50 crayon-card bg-[#fffdf7] p-4 sm:p-5 border-4 border-[#15803d]">
-    <div class="flex items-start justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="text-3xl">🌟</span>
+<main class="container" id="lobbyView">
+  <div class="section-title">
+    <span>🧩 益智解謎與數學邏輯類（7 款 × 雙難度各 20 關 = 280 關）</span>
+  </div>
+  <div class="lobby-grid" id="puzzleGrid"></div>
+
+  <div class="section-title" style="margin-top:28px;">
+    <span>🎨 自由藝術創作類（2 款）</span>
+  </div>
+  <div class="lobby-grid" id="artGrid"></div>
+</main>
+
+<section id="stageView">
+  <div class="stage-layout">
+    <div class="stage-main">
+      <div class="crayon-card stage-info-bar">
         <div>
-          <h3 id="win-title" class="text-lg font-black text-[#14532d]">太棒了！過關！</h3>
-          <p id="win-desc" class="text-xs font-bold text-[#5c5349]"></p>
+          <strong id="stageTitle" style="font-size:18px;"></strong>
+          <span class="pill-status" id="stageMeta" style="margin-left:8px;"></span>
         </div>
+        <div class="hint-banner" id="stagePrompt"></div>
       </div>
-      <button id="win-toggle-btn" class="crayon-btn px-2.5 py-1 bg-[#f1f5f9] text-xs font-black" title="收合/展開">收合</button>
-    </div>
-    <div id="win-body" class="mt-3 space-y-2">
-      <p class="text-xs font-bold text-[#15803d] bg-[#dcfce7] border border-[#15803d] rounded-xl px-3 py-1.5">
-        ✨ 作品已保留！你可以繼續欣賞或塗鴉。
-      </p>
-      <div class="grid grid-cols-3 gap-2 pt-1">
-        <button id="win-next-btn" class="crayon-btn py-2 bg-[#4ade80] text-[#14532d] font-black text-xs">下一關 ▶</button>
-        <button id="win-replay-btn" class="crayon-btn py-2 bg-[#fef08a] text-[#854d0e] font-black text-xs">再玩一次</button>
-        <button id="win-save-btn" class="crayon-btn py-2 bg-[#bae6fd] text-[#0c4a6e] font-black text-xs">存成圖片</button>
+
+      <div class="crayon-card canvas-wrap">
+        <canvas id="gameCanvas" width="820" height="615"></canvas>
+        <div class="sub-controls" id="subControls"></div>
       </div>
     </div>
-  </aside>
+  </div>
+</section>
 
-  <script>
-    // =========================================================================
-    // 1. SEEDED PRNG & PERSISTENCE (localStorage)
-    // =========================================================================
-    const SAVE_KEY = 'crayon_playground_save_v1';
-    const TOTAL_LEVELS = 20;
+<!-- Non-blocking side/bottom celebration card: NO backdrop, NO blur -->
+<aside class="crayon-card celebration-drawer" id="celebrationDrawer" aria-live="polite">
+  <div class="drawer-head">
+    <span>🎉 關卡完成！太棒了</span>
+    <button class="crayon-btn" id="btnToggleDrawer" type="button" style="padding:4px 9px;font-size:12px;">收合</button>
+  </div>
+  <div class="drawer-body" style="display:flex;flex-direction:column;gap:10px;">
+    <div id="drawerSummary" style="font-size:13px;color:var(--ink-soft);">作品已保留在畫布上，可以繼續欣賞或塗鴉！</div>
+    <div class="drawer-actions">
+      <button class="crayon-btn primary" id="btnNextLevel" type="button">下一關 ➡️</button>
+      <button class="crayon-btn" id="btnReplayLevel" type="button">再玩一次</button>
+      <button class="crayon-btn full" id="btnSavePng" type="button">💾 存成圖片 (PNG)</button>
+    </div>
+  </div>
+</aside>
 
-    function mulberry32(seed) {
-      let a = seed >>> 0;
-      return function() {
-        a |= 0; a = (a + 0x6D2B79F5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
+<script>
+(() => {
+  const STORAGE_KEY = 'crayon_playground_v1';
+  const GAMES = [
+    { id: 'dots', name: '邏輯連連看', icon: '🔢', tag: '解謎 · 20關×2', type: 'puzzle', desc: '簡單 1～30 順序；進階乘法倍數與加減排序，預設無黃色提示。' },
+    { id: 'mirror', name: '幾何鏡像對稱畫', icon: '🦋', tag: '解謎 · 20關×2', type: 'puzzle', desc: '簡單左右對稱；進階斜角與四象限萬花筒對稱描繪。' },
+    { id: 'onestroke', name: '一筆畫大挑戰', icon: '✏️', tag: '解謎 · 20關×2', type: 'puzzle', desc: '畫筆不離紙、每邊走一次，支援退一步與高亮提示線。' },
+    { id: 'memory', name: '瞬間記憶臨摹', icon: '🧠', tag: '解謎 · 20關×2', type: 'puzzle', desc: '觀察 5 秒後隱藏，憑記憶還原折線、星座或方塊透視。' },
+    { id: 'physics', name: '物理畫線滾球', icon: '⚽', tag: '解謎 · 20關×2', type: 'puzzle', desc: '畫出斜坡或橋樑，利用重力與反彈把球送進籃框。' },
+    { id: 'coloring', name: '算式數字著色畫', icon: '🖍️', tag: '解謎 · 20關×2', type: 'puzzle', desc: '簡單 10 以內加減；進階九九乘法與兩位數加減著色。' },
+    { id: 'hidden', name: '隱藏圖形找一找', icon: '🔍', tag: '解謎 · 20關×2', type: 'puzzle', desc: '在交錯幾何網格中拆解並點亮指定的目標形狀。' },
+    { id: 'mandala', name: '曼陀羅萬花筒畫布', icon: '❄️', tag: '自由創作', type: 'art', desc: '6 / 8 / 12 等份放射狀鏡像對稱，搭配彩虹漸層筆刷。' },
+    { id: 'painter', name: '超級小畫家', icon: '🖌️', tag: '自由創作', type: 'art', desc: '復原/重做、橡皮擦、實/虛線/螢光筆/噴槍與幾何形狀。' }
+  ];
 
-    function loadSave() {
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { progress: {}, decks: {} };
-    }
-    let SaveData = loadSave();
-    function persistSave() {
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(SaveData)); } catch (e) {}
-    }
+  const PALETTE = ['#2b2723', '#e56b52', '#e0a126', '#4c9a57', '#2e8f83', '#3b6ea5', '#7d5ba6', '#e68aa3', '#8c5a3c', '#ffffff'];
 
-    function getLevelStatus(gameId, diff, lvl) {
-      return (SaveData.progress[`${gameId}_${diff}_${lvl}`]) || 'none'; // none | cleared | skipped
-    }
-    function setLevelStatus(gameId, diff, lvl, status) {
-      const key = `${gameId}_${diff}_${lvl}`;
-      const prev = SaveData.progress[key];
-      if (prev === 'cleared' && status === 'skipped') return;
-      SaveData.progress[key] = status;
-      persistSave();
-    }
+  const defaultState = () => ({
+    sound: true,
+    cleared: {},   // key: `${gameId}_${diff}_${level}` -> true
+    skipped: {},   // key: `${gameId}_${diff}_${level}` -> true
+    decks: {},     // key: `${gameId}_${diff}` -> shuffled array [1..20]
+    deckPtr: {},   // key -> index
+    recent: {}     // key -> array of last 10 level ids
+  });
 
-    function getShuffledDeck(gameId, diff) {
-      const key = `${gameId}_${diff}`;
-      let deck = SaveData.decks[key];
-      if (!Array.isArray(deck) || deck.length !== TOTAL_LEVELS) {
-        deck = shuffleDeck(gameId, diff);
-      }
-      return deck;
-    }
-    function shuffleDeck(gameId, diff) {
-      const arr = Array.from({ length: TOTAL_LEVELS }, (_, i) => i + 1);
-      const rand = mulberry32(Date.now() ^ (gameId.charCodeAt(0) * 997) ^ (diff === 'hard' ? 777 : 111));
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return Object.assign(defaultState(), JSON.parse(raw));
+    } catch { return defaultState(); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  // Web Audio API gentle sounds
+  let audioCtx = null;
+  function playTone(freq = 520, duration = 0.12, type = 'triangle') {
+    if (!state.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + duration);
+    } catch {}
+  }
+  function playWinFanfare() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle'), i * 95));
+  }
+
+  // Seeded PRNG & Deck (no repeats within 20 levels + recent exclusion)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function ensureDeck(gameId, diff, forceReshuffle = false) {
+    const key = `${gameId}_${diff}`;
+    if (!Array.isArray(state.decks[key]) || state.decks[key].length !== 20 || forceReshuffle) {
+      const arr = Array.from({ length: 20 }, (_, i) => i + 1);
+      const seed = Date.now() ^ (key.split('').reduce((s, c) => s * 31 + c.charCodeAt(0), 7));
+      const rng = mulberry32(seed);
       for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(rand() * (i + 1));
+        const j = Math.floor(rng() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
-      SaveData.decks[`${gameId}_${diff}`] = arr;
-      persistSave();
-      return arr;
+      const recent = state.recent[key] || [];
+      if (recent.length && arr[0] === recent[recent.length - 1]) {
+        [arr[0], arr[arr.length - 1]] = [arr[arr.length - 1], arr[0]];
+      }
+      state.decks[key] = arr;
+      state.deckPtr[key] = 0;
+      saveState();
     }
+    return key;
+  }
+  function drawLevelFromDeck(gameId, diff, forceReshuffle = false) {
+    const key = ensureDeck(gameId, diff, forceReshuffle);
+    let ptr = state.deckPtr[key] || 0;
+    if (ptr >= 20) {
+      ensureDeck(gameId, diff, true);
+      ptr = 0;
+    }
+    const levelId = state.decks[key][ptr];
+    state.deckPtr[key] = ptr + 1;
+    const recent = state.recent[key] || [];
+    recent.push(levelId);
+    if (recent.length > 10) recent.shift();
+    state.recent[key] = recent;
+    saveState();
+    return levelId;
+  }
 
-    // =========================================================================
-    // 2. AUDIO, CONFETTI, TOAST, SIDE DRAWER
-    // =========================================================================
-    const Sound = {
-      ctx: null, muted: false,
-      ensure() {
-        if (this.muted) return null;
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.ctx = new AC();
+  // DOM refs
+  const lobbyView = document.getElementById('lobbyView');
+  const stageView = document.getElementById('stageView');
+  const lobbyToolbar = document.getElementById('lobbyToolbar');
+  const gameToolbar = document.getElementById('gameToolbar');
+  const puzzleGrid = document.getElementById('puzzleGrid');
+  const artGrid = document.getElementById('artGrid');
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const subControls = document.getElementById('subControls');
+  const drawer = document.getElementById('celebrationDrawer');
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cctx = confettiCanvas.getContext('2d');
+
+  let currentGame = null;
+  let currentDiff = 'easy'; // 'easy' | 'hard'
+  let currentLevel = 1;
+  let levelCompleted = false;
+  let activeCleanup = null;
+  let hintActive = false;
+
+  // Confetti
+  let confettiParticles = [];
+  function launchConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    const colors = ['#e56b52', '#e0a126', '#4c9a57', '#2e8f83', '#3b6ea5', '#7d5ba6'];
+    confettiParticles = Array.from({ length: 75 }, () => ({
+      x: Math.random() * confettiCanvas.width,
+      y: -20 - Math.random() * 140,
+      vx: (Math.random() - 0.5) * 3.5,
+      vy: 2.2 + Math.random() * 3.5,
+      size: 6 + Math.random() * 7,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    let frames = 0;
+    function step() {
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        cctx.restore();
+      });
+      frames++;
+      if (frames < 140) requestAnimationFrame(step);
+      else cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderLobby() {
+    puzzleGrid.innerHTML = '';
+    artGrid.innerHTML = '';
+    let totalCleared = 0;
+
+    GAMES.forEach(g => {
+      let clearedCount = 0;
+      if (g.type === 'puzzle') {
+        for (const d of ['easy', 'hard']) {
+          for (let lv = 1; lv <= 20; lv++) {
+            if (state.cleared[`${g.id}_${d}_${lv}`]) {
+              clearedCount++;
+              totalCleared++;
+            }
+          }
         }
-        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-        return this.ctx;
-      },
-      tone(freq, dur = 0.09, type = 'triangle', vol = 0.14, delay = 0) {
-        const ctx = this.ensure(); if (!ctx) return;
-        const now = ctx.currentTime + delay;
-        const osc = ctx.createOscillator(); const gain = ctx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(vol, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + dur);
-      },
-      click() { this.tone(540, 0.06, 'triangle', 0.12); },
-      connect() { this.tone(660, 0.09, 'sine', 0.13); this.tone(880, 0.09, 'sine', 0.08, 0.04); },
-      correct() { this.tone(523.25, 0.1, 'triangle', 0.14); this.tone(659.25, 0.12, 'triangle', 0.14, 0.08); },
-      wrong() { this.tone(210, 0.16, 'sawtooth', 0.09); },
-      win() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.tone(n, 0.2, 'triangle', 0.15, i * 0.09)); }
+      }
+      const card = document.createElement('div');
+      card.className = 'crayon-card game-card';
+      card.innerHTML = `
+        <div class="icon-row">
+          <span class="game-icon">${g.icon}</span>
+          <span class="game-tag">${g.tag}</span>
+        </div>
+        <div class="game-name">${g.name}</div>
+        <div class="game-desc">${g.desc}</div>
+        ${g.type === 'puzzle' ? `
+          <div class="progress-bar"><div class="progress-fill" style="width:${(clearedCount/40)*100}%"></div></div>
+          <div class="progress-text"><span>已通關</span><span>${clearedCount} / 40</span></div>
+        ` : `<div class="progress-text"><span>點擊進入自由創作</span><span>✨</span></div>`}
+      `;
+      card.addEventListener('click', () => openGame(g.id));
+      (g.type === 'puzzle' ? puzzleGrid : artGrid).appendChild(card);
+    });
+
+    document.getElementById('totalProgressPill').textContent = `總進度 ${totalCleared} / 280`;
+  }
+
+  function openGame(gameId, diff = 'easy', level = null) {
+    currentGame = GAMES.find(g => g.id === gameId);
+    currentDiff = diff;
+    levelCompleted = false;
+    hintActive = false;
+    drawer.classList.remove('open', 'collapsed');
+
+    lobbyView.style.display = 'none';
+    stageView.style.display = 'block';
+    lobbyToolbar.style.display = 'none';
+    gameToolbar.style.display = 'flex';
+
+    const isPuzzle = currentGame.type === 'puzzle';
+    document.getElementById('btnDiffEasy').style.display = isPuzzle ? '' : 'none';
+    document.getElementById('btnDiffHard').style.display = isPuzzle ? '' : 'none';
+    document.getElementById('btnShuffle').style.display = isPuzzle ? '' : 'none';
+    document.getElementById('btnHint').style.display = isPuzzle ? '' : 'none';
+    document.getElementById('btnSkip').style.display = isPuzzle ? '' : 'none';
+
+    syncDiffButtons();
+    if (isPuzzle) {
+      currentLevel = level ?? drawLevelFromDeck(gameId, diff, false);
+    }
+    loadCurrentStage();
+  }
+
+  function syncDiffButtons() {
+    document.getElementById('btnDiffEasy').classList.toggle('active', currentDiff === 'easy');
+    document.getElementById('btnDiffHard').classList.toggle('active', currentDiff === 'hard');
+  }
+
+  function onLevelCleared(summaryText = '完成囉！作品保留在畫布上可繼續欣賞。') {
+    if (levelCompleted) return;
+    levelCompleted = true;
+    if (currentGame.type === 'puzzle') {
+      const k = `${currentGame.id}_${currentDiff}_${currentLevel}`;
+      state.cleared[k] = true;
+      delete state.skipped[k];
+      saveState();
+    }
+    playWinFanfare();
+    launchConfetti();
+    document.getElementById('drawerSummary').textContent = summaryText;
+    drawer.classList.remove('collapsed');
+    drawer.classList.add('open');
+  }
+
+  function getPointerPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+      y: ((e.clientY - rect.top) / rect.height) * canvas.height
     };
+  }
 
-    function updateSoundUI() {
-      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = Sound.muted ? '🔇' : '🔊');
-      document.querySelectorAll('.sound-label').forEach(el => el.textContent = Sound.muted ? '音效：關' : '音效：開');
+  function clearCanvasPaper() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#fffdf8';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function drawHintLine(x1, y1, x2, y2, label = '') {
+    ctx.save();
+    ctx.strokeStyle = '#e56b52';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#e56b52';
+    ctx.beginPath();
+    ctx.arc(x2, y2, 7, 0, Math.PI * 2);
+    ctx.fill();
+    if (label) {
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(label, x2 + 10, y2 - 6);
     }
-    function toggleSound() { Sound.muted = !Sound.muted; if (!Sound.muted) Sound.click(); updateSoundUI(); }
+    ctx.restore();
+  }
 
-    const confettiCanvas = document.getElementById('confetti-canvas');
-    const cCtx = confettiCanvas.getContext('2d');
-    let confettiParticles = [], confettiRAF = null;
-    function launchPaperConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-      const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
-      confettiParticles = Array.from({ length: 75 }, () => ({
-        x: Math.random() * confettiCanvas.width,
-        y: -20 - Math.random() * 120,
-        w: 10 + Math.random() * 8,
-        h: 6 + Math.random() * 6,
-        vx: (Math.random() - 0.5) * 4,
-        vy: 2.2 + Math.random() * 3.5,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.16,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-      if (confettiRAF) cancelAnimationFrame(confettiRAF);
-      const step = () => {
-        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        confettiParticles.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-          cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot);
-          cCtx.fillStyle = p.color; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          cCtx.restore();
-        });
-        confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
-        if (confettiParticles.length) confettiRAF = requestAnimationFrame(step);
-        else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      };
-      step();
+  function loadCurrentStage() {
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    levelCompleted = false;
+    hintActive = false;
+    drawer.classList.remove('open');
+    subControls.innerHTML = '';
+    document.getElementById('stagePrompt').textContent = '';
+
+    const isPuzzle = currentGame.type === 'puzzle';
+    const k = `${currentGame.id}_${currentDiff}_${currentLevel}`;
+    const statusBadge = isPuzzle
+      ? `${currentDiff === 'easy' ? '🟢 簡單' : '🔥 進階'} · 第 ${currentLevel}/20 關${state.cleared[k] ? ' ⭐' : state.skipped[k] ? ' ⏭️' : ''}`
+      : '🎨 自由創作';
+
+    document.getElementById('stageTitle').textContent = `${currentGame.icon} ${currentGame.name}`;
+    document.getElementById('stageMeta').textContent = statusBadge;
+
+    switch (currentGame.id) {
+      case 'dots': initDots(); break;
+      case 'mirror': initMirror(); break;
+      case 'onestroke': initOneStroke(); break;
+      case 'memory': initMemory(); break;
+      case 'physics': initPhysics(); break;
+      case 'coloring': initColoring(); break;
+      case 'hidden': initHidden(); break;
+      case 'mandala': initMandala(); break;
+      case 'painter': initPainter(); break;
     }
+  }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0'); el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2000);
-    }
-
-    // Drawer state (never blocks or blurs canvas)
-    let winCallbacks = { next: null, replay: null, save: null };
-    function showWinDrawer(title, desc, cbs) {
-      Sound.win();
-      launchPaperConfetti();
-      winCallbacks = cbs || {};
-      document.getElementById('win-title').textContent = title || '太棒了！過關！';
-      document.getElementById('win-desc').textContent = desc || '完成挑戰！';
-      document.getElementById('win-body').classList.remove('hidden');
-      document.getElementById('win-toggle-btn').textContent = '收合';
-      document.getElementById('win-drawer').classList.remove('hidden');
-    }
-    function hideWinDrawer() {
-      document.getElementById('win-drawer').classList.add('hidden');
-    }
-
-    document.getElementById('win-toggle-btn').addEventListener('click', () => {
-      const body = document.getElementById('win-body');
-      const btn = document.getElementById('win-toggle-btn');
-      const hidden = body.classList.toggle('hidden');
-      btn.textContent = hidden ? '展開' : '收合';
-    });
-    document.getElementById('win-next-btn').addEventListener('click', () => { Sound.click(); hideWinDrawer(); if (winCallbacks.next) winCallbacks.next(); });
-    document.getElementById('win-replay-btn').addEventListener('click', () => { Sound.click(); hideWinDrawer(); if (winCallbacks.replay) winCallbacks.replay(); });
-    document.getElementById('win-save-btn').addEventListener('click', () => { Sound.click(); if (winCallbacks.save) winCallbacks.save(); });
-
-    function getCanvasPos(canvas, e) {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: (e.clientX - rect.left) * (canvas.width / rect.width),
-        y: (e.clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-
-    function downloadCanvasPNG(canvas, filename) {
-      const a = document.createElement('a');
-      a.download = filename || 'crayon-art.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      showToast('已下載 PNG 圖片！');
-    }
-
-    function downloadSVGAsPNG(svgEl, filename) {
-      const serializer = new XMLSerializer();
-      const svgStr = serializer.serializeToString(svgEl);
-      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement('canvas');
-        c.width = 800; c.height = 600;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, c.width, c.height);
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        downloadCanvasPNG(c, filename);
-      };
-      img.src = url;
-    }
-
-    // =========================================================================
-    // 3. GAMES REGISTRY & SHELL
-    // =========================================================================
-    const GAMES = [
-      { id: 'dot', cat: 'puzzle', icon: '🔢', title: '邏輯連連看', desc: '1～30 順序或乘法倍數連線，無預設黃色提示。', bg: '#ffe4e6' },
-      { id: 'mirror', cat: 'puzzle', icon: '🦋', title: '幾何鏡像對稱畫', desc: '左右垂直對稱到斜角與四象限萬花筒。', bg: '#e0f2fe' },
-      { id: 'stroke', cat: 'puzzle', icon: '✏️', title: '一筆畫大挑戰', desc: '每條線只走一次，支援退一步與歐拉網格。', bg: '#fef3c7' },
-      { id: 'memory', cat: 'puzzle', icon: '🧠', title: '瞬間記憶臨摹', desc: '記住 5 秒後隱藏，還原折線、星座與方塊。', bg: '#ede9fe' },
-      { id: 'physics', cat: 'puzzle', icon: '⚽', title: '物理畫線滾球', desc: '畫出斜坡與橋樑，引導小球滾進籃框。', bg: '#dcfce7' },
-      { id: 'color', cat: 'puzzle', icon: '🖍️', title: '算式數字著色畫', desc: '算對加減或九九乘法，選色桶完成插畫。', bg: '#fce7f3' },
-      { id: 'hidden', cat: 'puzzle', icon: '🔍', title: '隱藏圖形找一找', desc: '在交錯幾何網格中找出並點亮目標形狀。', bg: '#e0e7ff' },
-      { id: 'mandala', cat: 'art', icon: '❄️', title: '曼陀羅萬花筒畫布', desc: '6／8／12 等份放射鏡像，彩虹與多色蠟筆。', bg: '#fae8ff' },
-      { id: 'painter', cat: 'art', icon: '🖌️', title: '超級小畫家', desc: '筆刷、形狀、復原重做、調色盤與 PNG 下載。', bg: '#ccfbf1' }
+  // =========================================================================
+  // 1. 邏輯連連看 (20 distinct shapes/templates, NO yellow highlight by default)
+  // =========================================================================
+  function initDots() {
+    const shapes = [
+      { name: '小魚', pts: [[0.18,0.5],[0.36,0.3],[0.62,0.32],[0.78,0.5],[0.93,0.33],[0.93,0.67],[0.78,0.5],[0.62,0.68],[0.36,0.7]] },
+      { name: '火箭', pts: [[0.5,0.12],[0.64,0.32],[0.64,0.68],[0.82,0.84],[0.62,0.82],[0.5,0.92],[0.38,0.82],[0.18,0.84],[0.36,0.68],[0.36,0.32]] },
+      { name: '房子', pts: [[0.2,0.52],[0.5,0.2],[0.8,0.52],[0.74,0.52],[0.74,0.84],[0.26,0.84],[0.26,0.52]] },
+      { name: '愛心', pts: [[0.5,0.85],[0.2,0.55],[0.22,0.32],[0.38,0.24],[0.5,0.38],[0.62,0.24],[0.78,0.32],[0.8,0.55]] },
+      { name: '帆船', pts: [[0.5,0.16],[0.5,0.72],[0.82,0.68],[0.72,0.86],[0.26,0.86],[0.18,0.72],[0.5,0.72],[0.24,0.64]] },
+      { name: '星星', pts: [[0.5,0.14],[0.61,0.4],[0.9,0.42],[0.67,0.6],[0.75,0.88],[0.5,0.72],[0.25,0.88],[0.33,0.6],[0.1,0.42],[0.39,0.4]] },
+      { name: '鑽石', pts: [[0.3,0.24],[0.7,0.24],[0.88,0.45],[0.5,0.88],[0.12,0.45]] },
+      { name: '樹木', pts: [[0.5,0.14],[0.76,0.45],[0.62,0.45],[0.84,0.72],[0.58,0.72],[0.58,0.9],[0.42,0.9],[0.42,0.72],[0.16,0.72],[0.38,0.45],[0.24,0.45]] },
+      { name: '信封', pts: [[0.16,0.26],[0.84,0.26],[0.84,0.78],[0.16,0.78],[0.16,0.26],[0.5,0.56],[0.84,0.26]] },
+      { name: '皇冠', pts: [[0.16,0.76],[0.14,0.34],[0.35,0.56],[0.5,0.24],[0.65,0.56],[0.86,0.34],[0.84,0.76]] }
     ];
+    const rng = mulberry32(currentLevel * 977 + (currentDiff === 'hard' ? 313 : 17));
+    const shape = shapes[(currentLevel - 1 + (currentDiff === 'hard' ? 3 : 0)) % shapes.length];
+    const count = currentDiff === 'easy' ? Math.min(14, shape.pts.length + 4) : shape.pts.length;
+    const rawPts = shape.pts.slice(0, count);
 
-    let activeGame = null;
-    let activeDiff = 'easy';
-    let deckPos = 0;
-    let currentGameApi = null;
-    let cleanupFn = null;
-
-    function countCleared(gameId) {
-      let c = 0;
-      for (const d of ['easy', 'hard']) {
-        for (let i = 1; i <= TOTAL_LEVELS; i++) {
-          if (getLevelStatus(gameId, d, i) === 'cleared') c++;
-        }
+    // Build nodes with labels (easy: 1..N, hard: multiplication multiples or add/sub sequence)
+    const multBase = ((currentLevel % 8) + 2);
+    const nodes = rawPts.map((p, idx) => {
+      let label = String(idx + 1);
+      if (currentDiff === 'hard') {
+        if (currentLevel % 2 === 0) label = String(multBase * (idx + 1));
+        else label = `${10 + idx * 3}`;
       }
-      return c;
-    }
-
-    function buildLobby() {
-      const pGrid = document.getElementById('puzzle-grid');
-      const aGrid = document.getElementById('art-grid');
-      pGrid.innerHTML = ''; aGrid.innerHTML = '';
-      GAMES.forEach(g => {
-        const card = document.createElement('button');
-        const badge = g.cat === 'puzzle'
-          ? `<span class="px-2 py-0.5 rounded-full bg-[#fffdf7] border border-[#3d352e] text-xs font-black">⭐ ${countCleared(g.id)}/40</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-[#fffdf7] border border-[#3d352e] text-xs font-black">自由畫板</span>`;
-        card.className = 'game-card crayon-card p-5 text-left flex flex-col gap-2';
-        card.style.backgroundColor = g.bg;
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-4xl">${g.icon}</span>
-            ${badge}
-          </div>
-          <h3 class="text-lg sm:text-xl font-black mt-1">${g.title}</h3>
-          <p class="text-xs sm:text-sm font-bold text-[#4a4238] leading-snug">${g.desc}</p>
-        `;
-        card.addEventListener('click', () => { Sound.click(); openGame(g.id); });
-        (g.cat === 'puzzle' ? pGrid : aGrid).appendChild(card);
-      });
-    }
-
-    function refreshMetaUI() {
-      const g = GAMES.find(x => x.id === activeGame);
-      const isPuzzle = g.cat === 'puzzle';
-      document.getElementById('puzzle-meta').style.display = isPuzzle ? 'flex' : 'none';
-      document.getElementById('puzzle-controls').style.display = isPuzzle ? 'flex' : 'none';
-      if (!isPuzzle) return;
-
-      const deck = getShuffledDeck(activeGame, activeDiff);
-      const lvlNum = deck[deckPos % TOTAL_LEVELS];
-      document.getElementById('level-badge').textContent = `抽題 ${deckPos + 1} / ${TOTAL_LEVELS}（題號 #${lvlNum}）`;
-      const st = getLevelStatus(activeGame, activeDiff, lvlNum);
-      const stEl = document.getElementById('status-badge');
-      if (st === 'cleared') { stEl.textContent = '⭐ 已通關'; stEl.className = 'px-2 py-0.5 rounded-full bg-[#dcfce7] border border-[#3d352e] text-[#14532d]'; }
-      else if (st === 'skipped') { stEl.textContent = '⏭️ 已跳過（可補星）'; stEl.className = 'px-2 py-0.5 rounded-full bg-[#ffedd5] border border-[#3d352e] text-[#9a3412]'; }
-      else { stEl.textContent = '未通關'; stEl.className = 'px-2 py-0.5 rounded-full bg-[#f1f5f9] border border-[#3d352e]'; }
-
-      document.querySelectorAll('.diff-btn').forEach(b => {
-        const active = b.dataset.diff === activeDiff;
-        b.className = `diff-btn px-3 py-1 rounded-xl text-xs sm:text-sm font-black ${active ? 'bg-[#fffdf7] border-2 border-[#3d352e]' : 'text-[#6b6156]'}`;
-      });
-    }
-
-    function openGame(id) {
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
-      hideWinDrawer();
-      activeGame = id;
-      deckPos = 0;
-      const g = GAMES.find(x => x.id === id);
-      document.getElementById('lobby-view').classList.add('hidden');
-      document.getElementById('game-view').classList.remove('hidden');
-      document.getElementById('game-title').textContent = `${g.icon} ${g.title}`;
-      mountCurrent();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function mountCurrent() {
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
-      hideWinDrawer();
-      refreshMetaUI();
-      const stage = document.getElementById('game-stage');
-      stage.innerHTML = '';
-      const deck = getShuffledDeck(activeGame, activeDiff);
-      const lvlNum = deck[deckPos % TOTAL_LEVELS];
-      const seed = (activeGame.split('').reduce((s, c) => s + c.charCodeAt(0), 0) * 1000) + (activeDiff === 'hard' ? 500 : 0) + lvlNum;
-
-      const builders = {
-        dot: initDotGame, mirror: initMirrorGame, stroke: initStrokeGame,
-        memory: initMemoryGame, physics: initPhysicsGame, color: initColorGame,
-        hidden: initHiddenGame, mandala: initMandalaGame, painter: initPainterGame
-      };
-      const res = builders[activeGame](stage, activeDiff, lvlNum, seed) || {};
-      currentGameApi = res;
-      cleanupFn = res.cleanup || null;
-    }
-
-    function goNextLevel() {
-      deckPos = (deckPos + 1) % TOTAL_LEVELS;
-      mountCurrent();
-    }
-
-    document.getElementById('lobby-sound-btn').addEventListener('click', toggleSound);
-    document.getElementById('game-sound-btn').addEventListener('click', toggleSound);
-    document.getElementById('reset-save-btn').addEventListener('click', () => {
-      Sound.click();
-      SaveData = { progress: {}, decks: {} };
-      persistSave();
-      buildLobby();
-      showToast('已重置所有通關與洗牌紀錄！');
-    });
-    document.getElementById('back-home-btn').addEventListener('click', () => {
-      Sound.click();
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
-      hideWinDrawer();
-      document.getElementById('game-view').classList.add('hidden');
-      document.getElementById('lobby-view').classList.remove('hidden');
-      buildLobby();
-    });
-    document.querySelectorAll('.diff-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (activeDiff === btn.dataset.diff) return;
-        Sound.click();
-        activeDiff = btn.dataset.diff;
-        deckPos = 0;
-        mountCurrent();
-      });
-    });
-    document.getElementById('shuffle-btn').addEventListener('click', () => {
-      Sound.click();
-      shuffleDeck(activeGame, activeDiff);
-      deckPos = 0;
-      mountCurrent();
-      showToast('已重新洗牌抽題！');
-    });
-    document.getElementById('hint-btn').addEventListener('click', () => {
-      Sound.click();
-      if (currentGameApi && currentGameApi.showHint) currentGameApi.showHint();
-    });
-    document.getElementById('skip-btn').addEventListener('click', () => {
-      Sound.click();
-      const deck = getShuffledDeck(activeGame, activeDiff);
-      const lvlNum = deck[deckPos % TOTAL_LEVELS];
-      setLevelStatus(activeGame, activeDiff, lvlNum, 'skipped');
-      showToast(`已跳過題號 #${lvlNum}，之後可回來補星！`);
-      goNextLevel();
-    });
-
-    // =========================================================================
-    // 4. GAME 1: 邏輯連連看 (NO yellow highlight by default!)
-    // =========================================================================
-    function initDotGame(stage, diff, lvlNum, seed) {
-      const rand = mulberry32(seed);
-      const count = diff === 'easy' ? 12 + (lvlNum % 6) : 10;
-      const mult = [3, 4, 5, 6, 7, 8, 9][lvlNum % 7];
-      const labels = Array.from({ length: count }, (_, i) => {
-        if (diff === 'easy') return String(i + 1);
-        return lvlNum % 2 === 0 ? String((i + 1) * mult) : `${i + 1}+${i + 1}`;
-      });
-
-      const cx = 260, cy = 210, rx = 185, ry = 148;
-      const pts = labels.map((_, i) => {
-        const ang = (Math.PI * 2 * i) / count - Math.PI / 2;
-        const wobble = 0.86 + rand() * 0.22;
-        return [cx + Math.cos(ang) * rx * wobble, cy + Math.sin(ang) * ry * wobble];
-      });
-
-      let nextIdx = 0, completed = false, hintActive = false;
-
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="dot-msg" class="px-3.5 py-1.5 rounded-full bg-[#fef3c7] border-2 border-[#3d352e] font-black text-sm">
-            依序連線：請找「${labels[0]}」
-          </span>
-          <button id="dot-reset" class="crayon-btn px-3.5 py-1.5 bg-[#fffdf7] font-black text-sm">🔄 重來</button>
-        </div>
-        <div class="flex-1 flex items-center justify-center bg-[#fffdf7] rounded-2xl border-2 border-[#3d352e] p-2">
-          <canvas id="dot-c" width="520" height="420" class="canvas-touch max-w-full max-h-[420px]"></canvas>
-        </div>
-      `;
-      const canvas = stage.querySelector('#dot-c');
-      const ctx = canvas.getContext('2d');
-      const msgEl = stage.querySelector('#dot-msg');
-
-      function draw() {
-        ctx.clearRect(0, 0, 520, 420);
-        if (completed) {
-          ctx.beginPath();
-          pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(251, 191, 36, 0.35)';
-          ctx.fill();
-          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5; ctx.stroke();
-        } else if (nextIdx > 0) {
-          ctx.beginPath();
-          for (let i = 0; i < nextIdx; i++) i ? ctx.lineTo(pts[i][0], pts[i][1]) : ctx.moveTo(pts[i][0], pts[i][1]);
-          ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.stroke();
-        }
-
-        // High-visibility hint line ONLY when requested
-        if (hintActive && !completed && nextIdx < pts.length) {
-          const prev = pts[Math.max(0, nextIdx - 1)];
-          const target = pts[nextIdx];
-          ctx.save();
-          ctx.setLineDash([10, 8]);
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 5;
-          ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(target[0], target[1]); ctx.stroke();
-          ctx.beginPath(); ctx.arc(target[0], target[1], 25, 0, Math.PI * 2);
-          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4; ctx.stroke();
-          ctx.restore();
-        }
-
-        // Nodes: NO yellow highlight by default
-        pts.forEach((p, i) => {
-          const done = i < nextIdx;
-          ctx.beginPath();
-          ctx.arc(p[0], p[1], 18, 0, Math.PI * 2);
-          ctx.fillStyle = done ? '#3d352e' : '#fffdf7';
-          ctx.fill();
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = '#3d352e';
-          ctx.stroke();
-
-          ctx.fillStyle = done ? '#fffdf7' : '#2f2a24';
-          ctx.font = `900 ${labels[i].length > 2 ? 11 : 13}px "Noto Sans TC", sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(labels[i], p[0], p[1]);
-        });
-      }
-
-      canvas.addEventListener('pointerdown', e => {
-        if (completed) return;
-        const pos = getCanvasPos(canvas, e);
-        let hit = -1;
-        for (let i = 0; i < pts.length; i++) {
-          if (Math.hypot(pos.x - pts[i][0], pos.y - pts[i][1]) <= 28) { hit = i; break; }
-        }
-        if (hit === -1) return;
-        if (hit === nextIdx) {
-          nextIdx++; hintActive = false; Sound.connect();
-          if (nextIdx >= pts.length) {
-            completed = true;
-            setLevelStatus('dot', diff, lvlNum, 'cleared');
-            msgEl.textContent = '完成連線！作品已保留';
-            draw();
-            showWinDrawer('連連看完成！', `題號 #${lvlNum} 過關`, {
-              next: goNextLevel,
-              replay: () => { nextIdx = 0; completed = false; hintActive = false; draw(); },
-              save: () => downloadCanvasPNG(canvas, `dot-${diff}-${lvlNum}.png`)
-            });
-          } else {
-            msgEl.textContent = `下一個請找：${labels[nextIdx]}`;
-            draw();
-          }
-        } else {
-          Sound.wrong();
-          hintActive = true;
-          canvas.classList.remove('shake'); void canvas.offsetWidth; canvas.classList.add('shake');
-          showToast('順序不太對，已為你亮出提示線！');
-          draw();
-        }
-      });
-
-      stage.querySelector('#dot-reset').addEventListener('click', () => { Sound.click(); nextIdx = 0; completed = false; hintActive = false; msgEl.textContent = `依序連線：請找「${labels[0]}」`; draw(); });
-      draw();
-      return { showHint: () => { hintActive = true; draw(); showToast(`提示：下一個是「${labels[nextIdx]}」`); } };
-    }
-
-    // =========================================================================
-    // GAME 2: 幾何鏡像對稱畫
-    // =========================================================================
-    function initMirrorGame(stage, diff, lvlNum, seed) {
-      const rand = mulberry32(seed);
-      const N = 8;
-      const palette = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
-      const color = palette[lvlNum % palette.length];
-      const given = new Set(), answer = new Set(), user = new Set();
-
-      for (let r = 0; r < N; r++) {
-        for (let c = 0; c < 4; c++) {
-          if (rand() < 0.42) {
-            given.add(`${r},${c}`);
-            if (diff === 'easy') {
-              answer.add(`${r},${N - 1 - c}`);
-            } else {
-              answer.add(`${r},${N - 1 - c}`);
-              answer.add(`${N - 1 - r},${c}`);
-              answer.add(`${N - 1 - r},${N - 1 - c}`);
-            }
-          }
-        }
-      }
-      if (!answer.size) { given.add('2,2'); answer.add('2,5'); }
-
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="px-3.5 py-1.5 rounded-full bg-[#e0f2fe] border-2 border-[#3d352e] font-black text-sm">
-            ${diff === 'easy' ? '沿著中間對稱軸補齊右邊！' : '四象限萬花筒對稱：補齊其他三區！'}
-          </span>
-          <div class="flex gap-2">
-            <button id="mir-clear" class="crayon-btn px-3 py-1.5 bg-[#fffdf7] font-black text-sm">清除</button>
-            <button id="mir-check" class="crayon-btn px-4 py-1.5 bg-[#4ade80] font-black text-sm">✅ 檢查</button>
-          </div>
-        </div>
-        <div class="flex-1 flex items-center justify-center">
-          <div id="mir-grid" class="grid gap-1 bg-[#fffdf7] p-2.5 rounded-2xl border-3 border-[#3d352e]" style="grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,390px);aspect-ratio:1/1;"></div>
-        </div>
-      `;
-
-      const gridEl = stage.querySelector('#mir-grid');
-      let hintOn = false;
-
-      function render() {
-        gridEl.innerHTML = '';
-        for (let r = 0; r < N; r++) {
-          for (let c = 0; c < N; c++) {
-            const k = `${r},${c}`;
-            const b = document.createElement('button');
-            const isG = given.has(k), isU = user.has(k), isH = hintOn && answer.has(k) && !isU;
-            b.className = `rounded-md border-2 border-[#3d352e]/40 ${c === 3 ? 'border-r-4 border-r-[#ef4444]' : ''} ${diff === 'hard' && r === 3 ? 'border-b-4 border-b-[#ef4444]' : ''}`;
-            b.style.backgroundColor = (isG || isU) ? color : (isH ? '#fef08a' : '#fbf5e6');
-            if (!isG) {
-              b.addEventListener('click', () => {
-                Sound.click();
-                user.has(k) ? user.delete(k) : user.add(k);
-                render();
-              });
-            }
-            gridEl.appendChild(b);
-          }
-        }
-      }
-
-      stage.querySelector('#mir-clear').addEventListener('click', () => { Sound.click(); user.clear(); hintOn = false; render(); });
-      stage.querySelector('#mir-check').addEventListener('click', () => {
-        let ok = user.size === answer.size;
-        if (ok) for (const k of answer) if (!user.has(k)) { ok = false; break; }
-        if (ok) {
-          setLevelStatus('mirror', diff, lvlNum, 'cleared');
-          showWinDrawer('對稱完成！', `題號 #${lvlNum} 過關`, {
-            next: goNextLevel,
-            replay: () => { user.clear(); hintOn = false; render(); },
-            save: () => showToast('已保留對稱畫作！')
-          });
-        } else {
-          Sound.wrong(); gridEl.classList.remove('shake'); void gridEl.offsetWidth; gridEl.classList.add('shake');
-          showToast('還沒完全對稱喔，可按「提示線」查看缺漏格！');
-        }
-      });
-
-      render();
-      return { showHint: () => { hintOn = true; render(); showToast('已標出缺少的對稱格！'); } };
-    }
-
-    // =========================================================================
-    // GAME 3: 一筆畫大挑戰 (Guaranteed Eulerian graphs + Undo step)
-    // =========================================================================
-    function initStrokeGame(stage, diff, lvlNum) {
-      const bank = diff === 'easy'
-        ? [
-            { name: '小房子', nodes: [[160,330],[360,330],[360,180],[160,180],[260,70]], edges: [[0,1],[1,2],[2,3],[3,0],[3,4],[4,2],[0,2],[1,3]] },
-            { name: '蝴蝶結', nodes: [[110,120],[110,300],[260,210],[410,120],[410,300]], edges: [[0,1],[1,2],[2,0],[2,3],[3,4],[4,2]] },
-            { name: '三角旗', nodes: [[140,320],[380,320],[260,90]], edges: [[0,1],[1,2],[2,0]] }
-          ]
-        : [
-            { name: '星芒信封', nodes: [[130,330],[390,330],[390,150],[130,150],[260,55],[260,240]], edges: [[0,1],[1,2],[2,3],[3,0],[3,4],[4,2],[0,5],[1,5],[2,5],[3,5]] },
-            { name: '五芒星鑽石', nodes: [[260,50],[420,165],[360,350],[160,350],[100,165]], edges: [[0,2],[2,4],[4,1],[1,3],[3,0],[0,1],[1,2],[2,3],[3,4],[4,0]] }
-          ];
-      const L = bank[(lvlNum - 1) % bank.length];
-      let path = []; // node indices
-      let used = new Set();
-      let hintEdge = null;
-      const ek = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
-
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="stk-info" class="px-3.5 py-1.5 rounded-full bg-[#fef3c7] border-2 border-[#3d352e] font-black text-sm"></span>
-          <div class="flex gap-2">
-            <button id="stk-back" class="crayon-btn px-3 py-1.5 bg-[#fffdf7] font-black text-sm">↩ 退一步</button>
-            <button id="stk-reset" class="crayon-btn px-3 py-1.5 bg-[#fffdf7] font-black text-sm">🔄 重來</button>
-          </div>
-        </div>
-        <div class="flex-1 flex items-center justify-center bg-[#fffdf7] rounded-2xl border-2 border-[#3d352e] p-2">
-          <canvas id="stk-c" width="520" height="400" class="canvas-touch max-w-full max-h-[400px]"></canvas>
-        </div>
-      `;
-      const canvas = stage.querySelector('#stk-c');
-      const ctx = canvas.getContext('2d');
-      const infoEl = stage.querySelector('#stk-info');
-
-      function draw() {
-        infoEl.textContent = `${L.name}：${used.size} / ${L.edges.length} 條線`;
-        ctx.clearRect(0, 0, 520, 400);
-        L.edges.forEach(([a, b]) => {
-          const isUsed = used.has(ek(a, b));
-          const isHint = hintEdge && ek(hintEdge[0], hintEdge[1]) === ek(a, b);
-          ctx.beginPath(); ctx.moveTo(L.nodes[a][0], L.nodes[a][1]); ctx.lineTo(L.nodes[b][0], L.nodes[b][1]);
-          ctx.lineWidth = isUsed ? 9 : (isHint ? 10 : 5);
-          ctx.strokeStyle = isUsed ? '#16a34a' : (isHint ? '#ef4444' : '#cbd5e1');
-          ctx.lineCap = 'round'; ctx.stroke();
-        });
-        const cur = path.length ? path[path.length - 1] : -1;
-        L.nodes.forEach(([x, y], i) => {
-          ctx.beginPath(); ctx.arc(x, y, i === cur ? 21 : 15, 0, Math.PI * 2);
-          ctx.fillStyle = i === cur ? '#f59e0b' : '#fffdf7'; ctx.fill();
-          ctx.lineWidth = 3.5; ctx.strokeStyle = '#3d352e'; ctx.stroke();
-        });
-      }
-
-      canvas.addEventListener('pointerdown', e => {
-        const pos = getCanvasPos(canvas, e);
-        let hit = -1;
-        for (let i = 0; i < L.nodes.length; i++) if (Math.hypot(pos.x - L.nodes[i][0], pos.y - L.nodes[i][1]) <= 30) { hit = i; break; }
-        if (hit === -1) return;
-        if (!path.length) { path.push(hit); Sound.click(); draw(); return; }
-        const cur = path[path.length - 1];
-        if (cur === hit) return;
-        const k = ek(cur, hit);
-        if (L.edges.some(([a, b]) => ek(a, b) === k) && !used.has(k)) {
-          used.add(k); path.push(hit); hintEdge = null; Sound.connect(); draw();
-          if (used.size === L.edges.length) {
-            setLevelStatus('stroke', diff, lvlNum, 'cleared');
-            showWinDrawer('一筆畫成功！', `完成「${L.name}」`, {
-              next: goNextLevel,
-              replay: () => { path = []; used.clear(); hintEdge = null; draw(); },
-              save: () => downloadCanvasPNG(canvas, `stroke-${diff}-${lvlNum}.png`)
-            });
-          }
-        } else { Sound.wrong(); showToast('這條線無法走或已經走過囉！'); }
-      });
-
-      stage.querySelector('#stk-back').addEventListener('click', () => {
-        if (path.length <= 1) { path = []; used.clear(); draw(); return; }
-        Sound.click();
-        const last = path.pop(), prev = path[path.length - 1];
-        used.delete(ek(prev, last)); draw();
-      });
-      stage.querySelector('#stk-reset').addEventListener('click', () => { Sound.click(); path = []; used.clear(); hintEdge = null; draw(); });
-      draw();
+      const jx = (rng() - 0.5) * 0.03;
+      const jy = (rng() - 0.5) * 0.03;
       return {
-        showHint: () => {
-          const cur = path.length ? path[path.length - 1] : 0;
-          const cand = L.edges.find(([a, b]) => !used.has(ek(a, b)) && (a === cur || b === cur)) || L.edges.find(([a, b]) => !used.has(ek(a, b)));
-          hintEdge = cand || null; draw();
-          showToast('已用紅線標示可走的下一條邊！');
-        }
+        idx,
+        label,
+        x: (p[0] + jx) * canvas.width,
+        y: (p[1] + jy) * canvas.height
       };
-    }
+    });
 
-    // =========================================================================
-    // GAME 4: 瞬間記憶臨摹 (5s preview + tolerance coverage scoring)
-    // =========================================================================
-    function initMemoryGame(stage, diff, lvlNum, seed) {
-      const rand = mulberry32(seed);
-      const N = 4;
-      const edgeCount = diff === 'easy' ? 4 : 7;
-      const target = new Set();
-      while (target.size < edgeCount) {
-        const a = Math.floor(rand() * 16);
-        const dirs = [1, 4, 5, -3].map(d => a + d).filter(b => b >= 0 && b < 16 && b !== a);
-        const b = dirs[Math.floor(rand() * dirs.length)];
-        target.add(a < b ? `${a}-${b}` : `${b}-${a}`);
-      }
-      let showing = true, left = 5, sel = -1, user = new Set(), hintOn = false;
+    let nextIdx = 0;
+    const connected = [];
+    document.getElementById('stagePrompt').textContent =
+      currentDiff === 'easy'
+        ? `依照 1 → ${nodes.length} 順序連線（圖案：${shape.name}）`
+        : (currentLevel % 2 === 0
+            ? `依照 ${multBase} 的倍數順序連線（${multBase}、${multBase*2}、${multBase*3}…）`
+            : `依照由小到大的數字順序連線`);
 
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="mem-status" class="px-3.5 py-1.5 rounded-full bg-[#ede9fe] border-2 border-[#3d352e] font-black text-sm"></span>
-          <div class="flex gap-2">
-            <button id="mem-peek" class="crayon-btn px-3 py-1.5 bg-[#fef08a] font-black text-sm">👀 偷看 2 秒</button>
-            <button id="mem-check" class="crayon-btn px-4 py-1.5 bg-[#4ade80] font-black text-sm">✅ 檢查</button>
-          </div>
-        </div>
-        <div class="flex-1 flex items-center justify-center bg-[#fffdf7] rounded-2xl border-2 border-[#3d352e] p-2">
-          <canvas id="mem-c" width="380" height="380" class="canvas-touch max-w-full max-h-[380px]"></canvas>
-        </div>
-      `;
-      const canvas = stage.querySelector('#mem-c');
-      const ctx = canvas.getContext('2d');
-      const statusEl = stage.querySelector('#mem-status');
-      const dotPos = i => [65 + (i % N) * 83, 65 + Math.floor(i / N) * 83];
-
-      function draw() {
-        ctx.clearRect(0, 0, 380, 380);
-        const edges = showing ? target : user;
-        edges.forEach(k => {
-          const [a, b] = k.split('-').map(Number);
-          const p1 = dotPos(a), p2 = dotPos(b);
-          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
-          ctx.lineWidth = 7; ctx.strokeStyle = showing ? '#7c3aed' : '#2563eb'; ctx.lineCap = 'round'; ctx.stroke();
-        });
-        if (hintOn && !showing) {
-          target.forEach(k => {
-            if (user.has(k)) return;
-            const [a, b] = k.split('-').map(Number);
-            const p1 = dotPos(a), p2 = dotPos(b);
-            ctx.save(); ctx.setLineDash([6, 6]); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); ctx.restore();
-          });
-        }
-        for (let i = 0; i < 16; i++) {
-          const [x, y] = dotPos(i);
-          ctx.beginPath(); ctx.arc(x, y, i === sel ? 17 : 12, 0, Math.PI * 2);
-          ctx.fillStyle = i === sel ? '#f59e0b' : '#fffdf7'; ctx.fill();
-          ctx.lineWidth = 3; ctx.strokeStyle = '#3d352e'; ctx.stroke();
-        }
-      }
-
-      function runTimer(sec) {
-        showing = true; left = sec;
-        statusEl.textContent = `記住圖案：${left} 秒`; draw();
-        const iv = setInterval(() => {
-          left--;
-          if (left <= 0) { clearInterval(iv); showing = false; statusEl.textContent = '請點兩點還原連線！'; draw(); }
-          else statusEl.textContent = `記住圖案：${left} 秒`;
-        }, 1000);
-        return iv;
-      }
-      let timer = runTimer(5);
-
-      canvas.addEventListener('pointerdown', e => {
-        if (showing) return;
-        const pos = getCanvasPos(canvas, e);
-        let hit = -1;
-        for (let i = 0; i < 16; i++) { const [x, y] = dotPos(i); if (Math.hypot(pos.x - x, pos.y - y) <= 28) { hit = i; break; } }
-        if (hit === -1) return;
-        if (sel === -1) { sel = hit; draw(); }
-        else if (sel === hit) { sel = -1; draw(); }
-        else {
-          const k = sel < hit ? `${sel}-${hit}` : `${hit}-${sel}`;
-          user.has(k) ? user.delete(k) : user.add(k);
-          sel = -1; Sound.connect(); draw();
-        }
-      });
-
-      stage.querySelector('#mem-peek').addEventListener('click', () => { Sound.click(); clearInterval(timer); timer = runTimer(2); });
-      stage.querySelector('#mem-check').addEventListener('click', () => {
-        let hit = 0;
-        user.forEach(k => { if (target.has(k)) hit++; });
-        const rate = hit / target.size;
-        if (rate >= 0.8 && user.size <= target.size + 1) {
-          setLevelStatus('memory', diff, lvlNum, 'cleared');
-          showWinDrawer('記憶超群！', `命中率 ${Math.round(rate * 100)}%`, {
-            next: goNextLevel,
-            replay: () => { user.clear(); hintOn = false; clearInterval(timer); timer = runTimer(5); },
-            save: () => downloadCanvasPNG(canvas, `memory-${diff}-${lvlNum}.png`)
-          });
-        } else { Sound.wrong(); showToast(`目前命中 ${hit}/${target.size} 條線，再試一次！`); }
-      });
-
-      return {
-        cleanup: () => clearInterval(timer),
-        showHint: () => { showing = false; hintOn = true; draw(); showToast('已顯示提示虛線！'); }
-      };
-    }
-
-    // =========================================================================
-    // GAME 5: 物理畫線滾球 (with hint slope & anti-stall)
-    // =========================================================================
-    function initPhysicsGame(stage, diff, lvlNum) {
-      let raf = null, running = false, drawing = false, lines = [], cur = null, showHintSlope = false;
-      const ball = { x: 80, y: 70, vx: 0, vy: 0, r: 16 };
-      const goal = { x: 455, y: 300, w: 92, h: 62 };
-      const obsY = 170 + ((lvlNum * 37) % 110);
-      const obstacles = diff === 'easy' ? [] : [{ x: 265, y: obsY, w: 34, h: 390 - obsY }];
-
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="px-3.5 py-1.5 rounded-full bg-[#dcfce7] border-2 border-[#3d352e] font-black text-sm">
-            畫出斜坡或橋樑讓球滾進 ⭐ 籃框！
-          </span>
-          <div class="flex gap-2">
-            <button id="phy-go" class="crayon-btn px-4 py-1.5 bg-[#4ade80] font-black text-sm">▶ 滾球</button>
-            <button id="phy-reset" class="crayon-btn px-3 py-1.5 bg-[#fef08a] font-black text-sm">↺ 重設</button>
-            <button id="phy-clear" class="crayon-btn px-3 py-1.5 bg-[#fffdf7] font-black text-sm">🗑️ 清線</button>
-          </div>
-        </div>
-        <div class="flex-1 flex items-center justify-center bg-[#fffdf7] rounded-2xl border-2 border-[#3d352e] p-2">
-          <canvas id="phy-c" width="580" height="390" class="canvas-touch max-w-full max-h-[390px]"></canvas>
-        </div>
-      `;
-      const canvas = stage.querySelector('#phy-c');
-      const ctx = canvas.getContext('2d');
-
-      function resetBall() { running = false; ball.x = 80; ball.y = 70; ball.vx = 0; ball.vy = 0; }
-      function segHit(px, py, x1, y1, x2, y2) {
-        const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
-        let t = l2 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0;
-        t = Math.max(0, Math.min(1, t));
-        const cx = x1 + t * dx, cy = y1 + t * dy;
-        return { d: Math.hypot(px - cx, py - cy), cx, cy };
-      }
-
-      function loop() {
-        if (running) {
-          ball.vy += 0.34; ball.x += ball.vx; ball.y += ball.vy;
-          lines.forEach(line => {
-            for (let i = 0; i < line.length - 1; i++) {
-              const r = segHit(ball.x, ball.y, line[i].x, line[i].y, line[i + 1].x, line[i + 1].y);
-              if (r.d < ball.r + 4 && r.d > 0.001) {
-                const nx = (ball.x - r.cx) / r.d, ny = (ball.y - r.cy) / r.d;
-                const dot = ball.vx * nx + ball.vy * ny;
-                if (dot < 0) { ball.vx -= 1.42 * dot * nx; ball.vy -= 1.42 * dot * ny; ball.vx *= 0.99; }
-                ball.x += nx * (ball.r + 4 - r.d); ball.y += ny * (ball.r + 4 - r.d);
-              }
-            }
-          });
-          obstacles.forEach(o => {
-            if (ball.x + ball.r > o.x && ball.x - ball.r < o.x + o.w && ball.y + ball.r > o.y) {
-              ball.vx *= -0.7; Sound.wrong();
-              ball.x = ball.x < o.x + o.w / 2 ? o.x - ball.r - 2 : o.x + o.w + ball.r + 2;
-            }
-          });
-          if (ball.x > goal.x && ball.x < goal.x + goal.w && ball.y > goal.y && ball.y < goal.y + goal.h) {
-            running = false;
-            setLevelStatus('physics', diff, lvlNum, 'cleared');
-            showWinDrawer('進球啦！', `題號 #${lvlNum} 過關`, {
-              next: goNextLevel,
-              replay: () => { lines = []; resetBall(); },
-              save: () => downloadCanvasPNG(canvas, `physics-${diff}-${lvlNum}.png`)
-            });
-          }
-          if (ball.y > 430 || ball.x < -40 || ball.x > 620) { resetBall(); showToast('掉出邊界了，調整斜坡再試一次！'); }
-        }
-        ctx.clearRect(0, 0, 580, 390);
-        if (showHintSlope) {
-          ctx.save(); ctx.setLineDash([10, 8]); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(60, 120); ctx.lineTo(240, 210); ctx.lineTo(490, 295); ctx.stroke(); ctx.restore();
-        }
-        ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#3d352e'; ctx.lineWidth = 3;
-        ctx.fillRect(goal.x, goal.y, goal.w, goal.h); ctx.strokeRect(goal.x, goal.y, goal.w, goal.h);
-        ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('⭐', goal.x + goal.w / 2, goal.y + goal.h / 2);
-
-        obstacles.forEach(o => { ctx.fillStyle = '#f87171'; ctx.fillRect(o.x, o.y, o.w, o.h); ctx.strokeRect(o.x, o.y, o.w, o.h); });
-        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-        lines.forEach(line => {
-          if (line.length < 2) return;
-          ctx.beginPath(); line.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-        });
-        ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-        ctx.fillStyle = '#ef4444'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#3d352e'; ctx.stroke();
-        raf = requestAnimationFrame(loop);
-      }
-
-      canvas.addEventListener('pointerdown', e => { drawing = true; cur = [getCanvasPos(canvas, e)]; lines.push(cur); });
-      canvas.addEventListener('pointermove', e => {
-        if (!drawing || !cur) return;
-        const p = getCanvasPos(canvas, e), last = cur[cur.length - 1];
-        if (Math.hypot(p.x - last.x, p.y - last.y) > 8) cur.push(p);
-      });
-      window.addEventListener('pointerup', () => { drawing = false; cur = null; });
-
-      stage.querySelector('#phy-go').addEventListener('click', () => { Sound.click(); running = true; });
-      stage.querySelector('#phy-reset').addEventListener('click', () => { Sound.click(); resetBall(); });
-      stage.querySelector('#phy-clear').addEventListener('click', () => { Sound.click(); lines = []; resetBall(); });
-      raf = requestAnimationFrame(loop);
-      return { cleanup: () => cancelAnimationFrame(raf), showHint: () => { showHintSlope = true; showToast('已顯示建議坡道虛線！'); } };
-    }
-
-    // =========================================================================
-    // GAME 6: 算式數字著色畫
-    // =========================================================================
-    function initColorGame(stage, diff, lvlNum, seed) {
-      const rand = mulberry32(seed);
-      const buckets = diff === 'easy'
-        ? [{ ans: 4, c: '#fb7185' }, { ans: 7, c: '#fbbf24' }, { ans: 9, c: '#60a5fa' }, { ans: 10, c: '#4ade80' }]
-        : [{ ans: 18, c: '#a78bfa' }, { ans: 24, c: '#fb7185' }, { ans: 36, c: '#38bdf8' }, { ans: 48, c: '#facc15' }];
-
-      const makeQ = ans => {
-        if (diff === 'easy') {
-          const a = Math.floor(rand() * ans) + 1;
-          return `${a}+${ans - a}`;
-        }
-        const factors = [[2,9],[3,6],[3,8],[4,6],[4,9],[6,6],[6,8]];
-        const pool = factors.filter(([x, y]) => x * y === ans);
-        if (pool.length && rand() < 0.7) {
-          const [x, y] = pool[Math.floor(rand() * pool.length)];
-          return `${x}×${y}`;
-        }
-        return `${ans + 12}-12`;
-      };
-
-      const shapes = [
-        { d: 'M200,35 L270,130 L130,130 Z', tx: 200, ty: 102 },
-        { d: 'M130,130 L270,130 L270,260 L130,260 Z', tx: 200, ty: 195 },
-        { d: 'M130,200 L80,275 L130,260 Z', tx: 112, ty: 242 },
-        { d: 'M270,200 L320,275 L270,260 Z', tx: 288, ty: 242 },
-        { d: 'M150,260 L250,260 L235,325 L165,325 Z', tx: 200, ty: 292 }
-      ];
-      const regions = shapes.map((s, i) => {
-        const b = buckets[i % buckets.length];
-        return { id: i, ...s, ans: b.ans, text: makeQ(b.ans) };
-      });
-
-      let sel = buckets[0].ans, filled = {}, hintId = null;
-
-      stage.innerHTML = `
-        <div id="col-buckets" class="flex flex-wrap justify-center gap-2 mb-4"></div>
-        <div class="flex-1 flex items-center justify-center bg-[#fffdf7] rounded-2xl border-2 border-[#3d352e] p-2">
-          <svg id="col-svg" viewBox="0 0 400 350" class="w-full max-w-[420px] h-auto"></svg>
-        </div>
-      `;
-      const bEl = stage.querySelector('#col-buckets');
-      const svgEl = stage.querySelector('#col-svg');
-
-      function renderBuckets() {
-        bEl.innerHTML = '';
-        buckets.forEach(b => {
-          const btn = document.createElement('button');
-          btn.className = `crayon-btn px-4 py-2 font-black text-white text-sm ${sel === b.ans ? 'ring-4 ring-[#3d352e]' : ''}`;
-          btn.style.backgroundColor = b.c;
-          btn.textContent = `🪣 ${b.ans}`;
-          btn.addEventListener('click', () => { Sound.click(); sel = b.ans; renderBuckets(); });
-          bEl.appendChild(btn);
-        });
-      }
-
-      function renderSvg() {
-        svgEl.innerHTML = '';
-        regions.forEach(r => {
-          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          g.style.cursor = 'pointer';
-          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          p.setAttribute('d', r.d);
-          p.setAttribute('fill', filled[r.id] || '#fffdf7');
-          p.setAttribute('stroke', hintId === r.id ? '#ef4444' : '#3d352e');
-          p.setAttribute('stroke-width', hintId === r.id ? '6' : '3.5');
-          const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-          t.setAttribute('x', r.tx); t.setAttribute('y', r.ty);
-          t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'middle');
-          t.setAttribute('font-weight', '900'); t.setAttribute('font-size', '18');
-          t.setAttribute('fill', filled[r.id] ? '#fffdf7' : '#2f2a24');
-          t.textContent = filled[r.id] ? r.ans : r.text;
-          g.appendChild(p); g.appendChild(t);
-          g.addEventListener('click', () => {
-            if (filled[r.id]) return;
-            if (r.ans === sel) {
-              filled[r.id] = buckets.find(x => x.ans === sel).c;
-              hintId = null; Sound.correct(); renderSvg();
-              if (Object.keys(filled).length === regions.length) {
-                setLevelStatus('color', diff, lvlNum, 'cleared');
-                showWinDrawer('著色完成！', `題號 #${lvlNum} 過關`, {
-                  next: goNextLevel,
-                  replay: () => { filled = {}; hintId = null; renderSvg(); },
-                  save: () => downloadSVGAsPNG(svgEl, `color-${diff}-${lvlNum}.png`)
-                });
-              }
-            } else { Sound.wrong(); showToast(`「${r.text}」不是 ${sel} 喔！`); }
-          });
-          svgEl.appendChild(g);
-        });
-      }
-      renderBuckets(); renderSvg();
-      return {
-        showHint: () => {
-          const nextR = regions.find(r => !filled[r.id]);
-          if (!nextR) return;
-          hintId = nextR.id; sel = nextR.ans; renderBuckets(); renderSvg();
-          showToast(`提示：請點紅色框線區塊（答案 ${nextR.ans}）！`);
-        }
-      };
-    }
-
-    // =========================================================================
-    // GAME 7: 隱藏圖形找一找
-    // =========================================================================
-    function initHiddenGame(stage, diff, lvlNum) {
-      const targetName = diff === 'easy' ? '三角形' : '六邊形';
-      const shapes = diff === 'easy'
-        ? [
-            { id: 't1', target: true, pts: '60,260 160,90 260,260', c: '#fde047' },
-            { id: 's1', target: false, pts: '280,140 400,140 400,265 280,265', c: '#cbd5e1' },
-            { id: 't2', target: true, pts: '220,95 330,95 275,210', c: '#86efac' },
-            { id: 't3', target: true, pts: '105,260 185,180 265,260', c: '#fca5a5' }
-          ]
-        : [
-            { id: 'h1', target: true, pts: '130,80 205,80 242,140 205,200 130,200 93,140', c: '#a5b4fc' },
-            { id: 'd1', target: false, pts: '295,70 360,140 295,210 230,140', c: '#cbd5e1' },
-            { id: 'h2', target: true, pts: '225,190 300,190 337,250 300,310 225,310 188,250', c: '#f9a8d4' },
-            { id: 'p1', target: false, pts: '80,220 155,220 175,290 60,290', c: '#cbd5e1' }
-          ];
-      const targetCount = shapes.filter(s => s.target).length;
-      let found = new Set(), hintId = null;
-
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="px-4 py-1.5 rounded-full bg-[#e0e7ff] border-2 border-[#3d352e] font-black text-sm">找出所有的「${targetName}」</span>
-          <span id="hid-prog" class="px-4 py-1.5 rounded-full bg-[#dcfce7] border-2 border-[#3d352e] font-black text-sm"></span>
-        </div>
-        <div class="flex-1 flex items-center justify-center bg-[#fffdf7] rounded-2xl border-2 border-[#3d352e] p-2">
-          <svg id="hid-svg" viewBox="0 0 460 340" class="w-full max-w-[500px] h-auto"></svg>
-        </div>
-      `;
-      const svgEl = stage.querySelector('#hid-svg');
-      const progEl = stage.querySelector('#hid-prog');
-
-      function render() {
-        progEl.textContent = `已找到：${found.size} / ${targetCount}`;
-        svgEl.innerHTML = '';
-        shapes.forEach(s => {
-          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-          poly.setAttribute('points', s.pts);
-          const isF = found.has(s.id);
-          poly.setAttribute('fill', isF ? s.c : '#fffdf7');
-          poly.setAttribute('fill-opacity', isF ? '0.85' : '0.6');
-          poly.setAttribute('stroke', hintId === s.id ? '#ef4444' : '#3d352e');
-          poly.setAttribute('stroke-width', isF || hintId === s.id ? '5' : '3');
-          poly.style.cursor = 'pointer';
-          poly.addEventListener('click', () => {
-            if (isF) return;
-            if (s.target) {
-              found.add(s.id); hintId = null; Sound.correct(); render();
-              if (found.size === targetCount) {
-                setLevelStatus('hidden', diff, lvlNum, 'cleared');
-                showWinDrawer('眼力超強！', `題號 #${lvlNum} 過關`, {
-                  next: goNextLevel,
-                  replay: () => { found.clear(); hintId = null; render(); },
-                  save: () => downloadSVGAsPNG(svgEl, `hidden-${diff}-${lvlNum}.png`)
-                });
-              }
-            } else { Sound.wrong(); showToast(`這個不是${targetName}喔！`); }
-          });
-          svgEl.appendChild(poly);
-        });
-      }
-      render();
-      return {
-        showHint: () => {
-          const nextS = shapes.find(s => s.target && !found.has(s.id));
-          if (!nextS) return;
-          hintId = nextS.id; render(); showToast('已用紅框標出一個目標形狀！');
-        }
-      };
-    }
-
-    // =========================================================================
-    // GAME 8: 曼陀羅萬花筒畫布
-    // =========================================================================
-    function initMandalaGame(stage) {
-      let slices = 8, rainbow = true, guides = true, color = '#ef4444', size = 4, hue = 0, drawing = false, last = null;
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2 mb-3 bg-[#fbf5e6] p-2.5 rounded-2xl border-2 border-[#3d352e]">
-          ${[6, 8, 12].map(n => `<button data-s="${n}" class="m-s crayon-btn px-3 py-1 text-sm font-black ${n === 8 ? 'bg-[#fde68a]' : 'bg-[#fffdf7]'}">${n} 等份</button>`).join('')}
-          <button id="m-rain" class="crayon-btn px-3 py-1 bg-[#fce7f3] text-sm font-black">🌈 彩虹</button>
-          <input id="m-col" type="color" value="#ef4444" class="w-9 h-9 rounded-lg border-2 border-[#3d352e] cursor-pointer">
-          <input id="m-sz" type="range" min="1" max="14" value="4" class="w-20 accent-[#3d352e]">
-          <button id="m-guide" class="crayon-btn px-3 py-1 bg-[#e0f2fe] text-sm font-black">輔助線：開</button>
-          <button id="m-clr" class="crayon-btn px-3 py-1 bg-[#fee2e2] text-sm font-black">清空</button>
-          <button id="m-dl" class="crayon-btn px-3 py-1 bg-[#bae6fd] text-sm font-black">💾 PNG</button>
-        </div>
-        <div class="flex-1 flex items-center justify-center">
-          <canvas id="m-c" width="520" height="520" class="canvas-touch max-w-full max-h-[520px] rounded-2xl border-3 border-[#3d352e] bg-[#fffdf7]"></canvas>
-        </div>
-      `;
-      const canvas = stage.querySelector('#m-c');
-      const ctx = canvas.getContext('2d');
-      function drawGuides() {
-        if (!guides) return;
-        const cx = 260, cy = 260;
-        ctx.save(); ctx.strokeStyle = 'rgba(61,53,46,0.14)'; ctx.setLineDash([5, 5]);
-        for (let i = 0; i < slices; i++) {
-          const a = (Math.PI * 2 * i) / slices;
-          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * 250, cy + Math.sin(a) * 250); ctx.stroke();
-        }
-        ctx.restore();
-      }
-      ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, 520, 520); drawGuides();
-
-      function seg(p1, p2) {
-        const cx = 260, cy = 260;
-        ctx.strokeStyle = rainbow ? `hsl(${hue}, 85%, 52%)` : color;
-        hue = (hue + 3) % 360; ctx.lineWidth = size; ctx.lineCap = 'round';
-        for (let i = 0; i < slices; i++) {
-          const a = (Math.PI * 2 * i) / slices;
-          ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
-          ctx.beginPath(); ctx.moveTo(p1.x - cx, p1.y - cy); ctx.lineTo(p2.x - cx, p2.y - cy); ctx.stroke();
-          ctx.scale(1, -1);
-          ctx.beginPath(); ctx.moveTo(p1.x - cx, p1.y - cy); ctx.lineTo(p2.x - cx, p2.y - cy); ctx.stroke();
-          ctx.restore();
-        }
-      }
-
-      canvas.addEventListener('pointerdown', e => { drawing = true; last = getCanvasPos(canvas, e); });
-      canvas.addEventListener('pointermove', e => { if (!drawing) return; const p = getCanvasPos(canvas, e); seg(last, p); last = p; });
-      window.addEventListener('pointerup', () => drawing = false);
-
-      stage.querySelectorAll('.m-s').forEach(b => b.addEventListener('click', () => {
-        Sound.click(); slices = Number(b.dataset.s);
-        stage.querySelectorAll('.m-s').forEach(x => x.classList.replace('bg-[#fde68a]', 'bg-[#fffdf7]'));
-        b.classList.replace('bg-[#fffdf7]', 'bg-[#fde68a]');
-      }));
-      stage.querySelector('#m-rain').addEventListener('click', () => { Sound.click(); rainbow = true; });
-      stage.querySelector('#m-col').addEventListener('input', e => { rainbow = false; color = e.target.value; });
-      stage.querySelector('#m-sz').addEventListener('input', e => size = Number(e.target.value));
-      stage.querySelector('#m-guide').addEventListener('click', e => { Sound.click(); guides = !guides; e.target.textContent = guides ? '輔助線：開' : '輔助線：關'; drawGuides(); });
-      stage.querySelector('#m-clr').addEventListener('click', () => { Sound.click(); ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, 520, 520); drawGuides(); });
-      stage.querySelector('#m-dl').addEventListener('click', () => { Sound.click(); downloadCanvasPNG(canvas, 'mandala.png'); });
-      return {};
-    }
-
-    // =========================================================================
-    // GAME 9: 超級小畫家
-    // =========================================================================
-    function initPainterGame(stage) {
-      let tool = 'pen', color = '#ef4444', size = 6, fill = false, drawing = false, start = null, snap = null, undo = [], redo = [];
-      const tools = [['pen','實線'],['dash','虛線'],['marker','螢光'],['spray','噴槍'],['eraser','橡皮擦'],['line','直線'],['rect','矩形'],['circle','圓形'],['tri','三角'],['star','星形']];
-      const pal = ['#ef4444','#f97316','#eab308','#22c55e','#0ea5e9','#6366f1','#ec4899','#3d352e'];
-
-      stage.innerHTML = `
-        <div class="space-y-2 mb-3 bg-[#fbf5e6] p-2.5 rounded-2xl border-2 border-[#3d352e]">
-          <div id="p-tools" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${pal.map(c => `<button data-c="${c}" class="w-7 h-7 rounded-full border-2 border-[#3d352e]" style="background:${c}"></button>`).join('')}
-              <input id="p-col" type="color" value="#ef4444" class="w-8 h-8 rounded border-2 border-[#3d352e]">
-              <input id="p-sz" type="range" min="1" max="28" value="6" class="w-20 accent-[#3d352e]">
-              <button id="p-fill" class="crayon-btn px-2.5 py-1 bg-[#fffdf7] text-xs font-black">空心</button>
-            </div>
-            <div class="flex gap-1.5">
-              <button id="p-undo" class="crayon-btn px-3 py-1 bg-[#fffdf7] text-xs font-black">↩ 復原</button>
-              <button id="p-redo" class="crayon-btn px-3 py-1 bg-[#fffdf7] text-xs font-black">↪ 重做</button>
-              <button id="p-clr" class="crayon-btn px-3 py-1 bg-[#fee2e2] text-xs font-black">清空</button>
-              <button id="p-dl" class="crayon-btn px-3 py-1 bg-[#bae6fd] text-xs font-black">💾 PNG</button>
-            </div>
-          </div>
-        </div>
-        <div class="flex-1 flex items-center justify-center">
-          <canvas id="p-c" width="760" height="440" class="canvas-touch w-full max-w-[760px] h-auto rounded-2xl border-3 border-[#3d352e] bg-[#fffdf7]"></canvas>
-        </div>
-      `;
-      const canvas = stage.querySelector('#p-c');
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, 760, 440);
-
-      const tEl = stage.querySelector('#p-tools');
-      function renderTools() {
-        tEl.innerHTML = '';
-        tools.forEach(([id, lbl]) => {
-          const b = document.createElement('button');
-          b.className = `crayon-btn px-2.5 py-1 text-xs font-black ${tool === id ? 'bg-[#fde68a]' : 'bg-[#fffdf7]'}`;
-          b.textContent = lbl;
-          b.addEventListener('click', () => { Sound.click(); tool = id; renderTools(); });
-          tEl.appendChild(b);
-        });
-      }
-      renderTools();
-
-      function pushUndo() { if (undo.length > 20) undo.shift(); undo.push(ctx.getImageData(0, 0, 760, 440)); redo = []; }
-      function starPath(cx, cy, r) {
+    function render() {
+      clearCanvasPaper();
+      // Draw connected lines
+      ctx.strokeStyle = '#2e8f83';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      connected.forEach(([a, b]) => {
         ctx.beginPath();
-        for (let i = 0; i < 10; i++) {
-          const rad = i % 2 === 0 ? r : r * 0.45, a = (Math.PI / 5) * i - Math.PI / 2;
-          i ? ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad) : ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
-        }
-        ctx.closePath();
-      }
-
-      canvas.addEventListener('pointerdown', e => {
-        pushUndo(); drawing = true; start = getCanvasPos(canvas, e); snap = ctx.getImageData(0, 0, 760, 440);
-        ctx.beginPath(); ctx.moveTo(start.x, start.y);
+        ctx.moveTo(nodes[a].x, nodes[a].y);
+        ctx.lineTo(nodes[b].x, nodes[b].y);
+        ctx.stroke();
       });
-      canvas.addEventListener('pointermove', e => {
-        if (!drawing) return;
-        const p = getCanvasPos(canvas, e);
-        ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.globalAlpha = 1;
-        if (tool === 'pen') { ctx.strokeStyle = color; ctx.lineWidth = size; ctx.lineTo(p.x, p.y); ctx.stroke(); }
-        else if (tool === 'dash') { ctx.strokeStyle = color; ctx.lineWidth = size; ctx.setLineDash([size * 2, size * 2]); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-        else if (tool === 'marker') { ctx.strokeStyle = color; ctx.lineWidth = size * 2.4; ctx.globalAlpha = 0.25; ctx.lineTo(p.x, p.y); ctx.stroke(); }
-        else if (tool === 'eraser') { ctx.strokeStyle = '#fffdf7'; ctx.lineWidth = size * 2.2; ctx.lineTo(p.x, p.y); ctx.stroke(); }
-        else if (tool === 'spray') {
-          ctx.fillStyle = color;
-          for (let i = 0; i < 16; i++) { const a = Math.random() * Math.PI * 2, r = Math.random() * size * 2; ctx.fillRect(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, 2, 2); }
-        } else {
-          ctx.putImageData(snap, 0, 0); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = size;
-          const w = p.x - start.x, h = p.y - start.y;
+
+      // Draw nodes (NO yellow highlight by default!)
+      nodes.forEach((n, i) => {
+        const done = i < nextIdx;
+        ctx.fillStyle = done ? '#4c9a57' : '#fffdf7';
+        ctx.strokeStyle = '#2b2723';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = done ? '#fff' : '#2b2723';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.label, n.x, n.y);
+      });
+
+      if (hintActive && nextIdx < nodes.length) {
+        const prev = nodes[Math.max(0, nextIdx - 1)];
+        const target = nodes[nextIdx];
+        if (nextIdx > 0) drawHintLine(prev.x, prev.y, target.x, target.y, target.label);
+        else {
+          ctx.save();
+          ctx.strokeStyle = '#e56b52';
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([6, 5]);
           ctx.beginPath();
-          if (tool === 'line') { ctx.moveTo(start.x, start.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-          else if (tool === 'rect') fill ? ctx.fillRect(start.x, start.y, w, h) : ctx.strokeRect(start.x, start.y, w, h);
-          else if (tool === 'circle') { ctx.arc(start.x, start.y, Math.hypot(w, h), 0, Math.PI * 2); fill ? ctx.fill() : ctx.stroke(); }
-          else if (tool === 'tri') { ctx.moveTo(start.x + w / 2, start.y); ctx.lineTo(p.x, p.y); ctx.lineTo(start.x, p.y); ctx.closePath(); fill ? ctx.fill() : ctx.stroke(); }
-          else if (tool === 'star') { starPath(start.x, start.y, Math.hypot(w, h)); fill ? ctx.fill() : ctx.stroke(); }
+          ctx.arc(target.x, target.y, 26, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
         }
-      });
-      window.addEventListener('pointerup', () => { drawing = false; ctx.globalAlpha = 1; ctx.setLineDash([]); });
-
-      stage.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { Sound.click(); color = b.dataset.c; stage.querySelector('#p-col').value = color; }));
-      stage.querySelector('#p-col').addEventListener('input', e => color = e.target.value);
-      stage.querySelector('#p-sz').addEventListener('input', e => size = Number(e.target.value));
-      stage.querySelector('#p-fill').addEventListener('click', e => { Sound.click(); fill = !fill; e.target.textContent = fill ? '實心' : '空心'; });
-      stage.querySelector('#p-undo').addEventListener('click', () => { if (!undo.length) return; Sound.click(); redo.push(ctx.getImageData(0,0,760,440)); ctx.putImageData(undo.pop(), 0, 0); });
-      stage.querySelector('#p-redo').addEventListener('click', () => { if (!redo.length) return; Sound.click(); undo.push(ctx.getImageData(0,0,760,440)); ctx.putImageData(redo.pop(), 0, 0); });
-      stage.querySelector('#p-clr').addEventListener('click', () => { Sound.click(); pushUndo(); ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, 760, 440); });
-      stage.querySelector('#p-dl').addEventListener('click', () => { Sound.click(); downloadCanvasPNG(canvas, 'super-painter.png'); });
-      return {};
+      }
     }
 
-    // Boot
-    buildLobby();
-    updateSoundUI();
-  </script>
+    function onDown(e) {
+      if (levelCompleted) return;
+      const p = getPointerPos(e);
+      const hit = nodes.findIndex(n => Math.hypot(n.x - p.x, n.y - p.y) <= 26);
+      if (hit === -1) return;
+      if (hit === nextIdx) {
+        if (nextIdx > 0) connected.push([nextIdx - 1, nextIdx]);
+        nextIdx++;
+        hintActive = false;
+        playTone(440 + nextIdx * 35, 0.1);
+        render();
+        if (nextIdx >= nodes.length) {
+          connected.push([nodes.length - 1, 0]);
+          render();
+          onLevelCleared(`完成「${shape.name}」連線！`);
+        }
+      } else {
+        playTone(210, 0.14, 'sawtooth');
+        document.getElementById('stagePrompt').textContent = `再找找看！提示：目前需要連到第 ${nextIdx + 1} 個點`;
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    render();
+    activeCleanup = () => canvas.removeEventListener('pointerdown', onDown);
+  }
+
+  // =========================================================================
+  // 2. 幾何鏡像對稱畫 (20 variants: vertical easy, diagonal/quadrant hard)
+  // =========================================================================
+  function initMirror() {
+    const mode = currentDiff === 'easy' ? 'vertical' : (currentLevel % 2 === 0 ? 'quadrant' : 'diagonal');
+    const rng = mulberry32(currentLevel * 509 + (currentDiff === 'hard' ? 88 : 11));
+    const strokes = [];
+    let drawing = false;
+    let covered = 0;
+    const goal = currentDiff === 'easy' ? 18 : 30;
+
+    document.getElementById('stagePrompt').textContent =
+      mode === 'vertical' ? `關卡 ${currentLevel}：左右垂直對稱畫（畫滿 ${goal} 筆觸即過關）` :
+      mode === 'diagonal' ? `關卡 ${currentLevel}：斜角對稱畫（畫滿 ${goal} 筆觸即過關）` :
+      `關卡 ${currentLevel}：四象限萬花筒對稱畫（畫滿 ${goal} 筆觸即過關）`;
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    function mirrorPoints(x, y) {
+      const dx = x - cx, dy = y - cy;
+      if (mode === 'vertical') return [[x, y], [cx - dx, y]];
+      if (mode === 'diagonal') return [[x, y], [cx + dy, cy + dx]];
+      return [[x, y], [cx - dx, y], [x, cy - dy], [cx - dx, cy - dy]];
+    }
+
+    function renderGuides() {
+      clearCanvasPaper();
+      ctx.save();
+      ctx.strokeStyle = 'rgba(58,51,45,0.28)';
+      ctx.setLineDash([8, 8]);
+      ctx.lineWidth = 2;
+      if (mode === 'vertical' || mode === 'quadrant') {
+        ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, canvas.height - 20); ctx.stroke();
+      }
+      if (mode === 'quadrant') {
+        ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(canvas.width - 20, cy); ctx.stroke();
+      }
+      if (mode === 'diagonal') {
+        ctx.beginPath(); ctx.moveTo(80, 60); ctx.lineTo(canvas.width - 80, canvas.height - 60); ctx.stroke();
+      }
+      ctx.restore();
+
+      strokes.forEach(s => {
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        s.pts.forEach(([x, y]) => {
+          ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fillStyle = s.color; ctx.fill();
+        });
+      });
+
+      if (hintActive) {
+        const hx = cx + (rng() - 0.5) * 260;
+        const hy = cy + (rng() - 0.5) * 220;
+        drawHintLine(cx, cy, hx, hy, '試著畫出對稱線條');
+      }
+    }
+
+    const color = PALETTE[(currentLevel % 7) + 1];
+    function onDown(e) { drawing = true; addPt(e); }
+    function onMove(e) { if (drawing) addPt(e); }
+    function onUp() { drawing = false; }
+    function addPt(e) {
+      const p = getPointerPos(e);
+      const pts = mirrorPoints(p.x, p.y);
+      strokes.push({ color, pts });
+      covered++;
+      renderGuides();
+      if (covered >= goal) onLevelCleared(`對稱作品完成（共 ${covered} 筆）！`);
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    renderGuides();
+    activeCleanup = () => {
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+  }
+
+  // =========================================================================
+  // 3. 一筆畫大挑戰 (Eulerian templates + rotations + step-back undo)
+  // =========================================================================
+  function initOneStroke() {
+    const templates = [
+      { name: '小房子', nodes: [[0.5,0.2],[0.25,0.48],[0.75,0.48],[0.25,0.84],[0.75,0.84]], edges: [[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[1,4],[2,3]] },
+      { name: '信封', nodes: [[0.2,0.28],[0.8,0.28],[0.8,0.78],[0.2,0.78],[0.5,0.54]], edges: [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4]] },
+      { name: '雙三角', nodes: [[0.5,0.18],[0.22,0.68],[0.78,0.68],[0.5,0.88]], edges: [[0,1],[1,2],[2,0],[1,3],[2,3]] },
+      { name: '蝴蝶結', nodes: [[0.2,0.26],[0.2,0.76],[0.5,0.52],[0.8,0.26],[0.8,0.76]], edges: [[0,1],[0,2],[1,2],[2,3],[2,4],[3,4]] },
+      { name: '菱形星', nodes: [[0.5,0.16],[0.82,0.5],[0.5,0.84],[0.18,0.5],[0.5,0.5]], edges: [[0,1],[1,2],[2,3],[3,0],[0,4],[2,4]] }
+    ];
+    const tpl = templates[(currentLevel - 1 + (currentDiff === 'hard' ? 2 : 0)) % templates.length];
+    const nodes = tpl.nodes.map(([x, y]) => ({ x: x * canvas.width, y: y * canvas.height }));
+    const edges = tpl.edges.map(([a, b]) => [a, b]);
+    const used = new Array(edges.length).fill(false);
+    const path = [];
+
+    const undoBtn = document.createElement('button');
+    undoBtn.className = 'crayon-btn';
+    undoBtn.textContent = '↩️ 退一步';
+    undoBtn.onclick = () => {
+      if (path.length > 1) {
+        const prev = path.pop();
+        const curr = path[path.length - 1];
+        const ei = edges.findIndex(([a, b], idx) => !used[idx] ? false : ((a === prev && b === curr) || (a === curr && b === prev)));
+        // rebuild used from path
+        used.fill(false);
+        for (let i = 1; i < path.length; i++) {
+          const idx = edges.findIndex(([a, b]) => (a === path[i-1] && b === path[i]) || (a === path[i] && b === path[i-1]));
+          if (idx >= 0) used[idx] = true;
+        }
+        render();
+      }
+    };
+    subControls.appendChild(undoBtn);
+
+    document.getElementById('stagePrompt').textContent = `一筆畫「${tpl.name}」：不離紙、每條線只走一次（${used.filter(Boolean).length}/${edges.length}）`;
+
+    function render() {
+      clearCanvasPaper();
+      edges.forEach(([a, b], idx) => {
+        ctx.strokeStyle = used[idx] ? '#2e8f83' : '#b8afa0';
+        ctx.lineWidth = used[idx] ? 6 : 3.5;
+        ctx.beginPath();
+        ctx.moveTo(nodes[a].x, nodes[a].y);
+        ctx.lineTo(nodes[b].x, nodes[b].y);
+        ctx.stroke();
+      });
+      if (hintActive) {
+        const curr = path.length ? path[path.length - 1] : 0;
+        const nextEdge = edges.find(([a, b], idx) => !used[idx] && (a === curr || b === curr));
+        if (nextEdge) {
+          const target = nextEdge[0] === curr ? nextEdge[1] : nextEdge[0];
+          drawHintLine(nodes[curr].x, nodes[curr].y, nodes[target].x, nodes[target].y, '下一步');
+        }
+      }
+      nodes.forEach((n, i) => {
+        const active = path[path.length - 1] === i;
+        ctx.fillStyle = active ? '#e0a126' : '#fffdf7';
+        ctx.strokeStyle = '#2b2723';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(n.x, n.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+    }
+
+    function onDown(e) {
+      if (levelCompleted) return;
+      const p = getPointerPos(e);
+      const hit = nodes.findIndex(n => Math.hypot(n.x - p.x, n.y - p.y) <= 28);
+      if (hit === -1) return;
+      if (path.length === 0) {
+        path.push(hit);
+        playTone(420, 0.08);
+        render();
+        return;
+      }
+      const prev = path[path.length - 1];
+      if (prev === hit) return;
+      const eIdx = edges.findIndex(([a, b], idx) => !used[idx] && ((a === prev && b === hit) || (a === hit && b === prev)));
+      if (eIdx >= 0) {
+        used[eIdx] = true;
+        path.push(hit);
+        hintActive = false;
+        playTone(460 + path.length * 25, 0.09);
+        document.getElementById('stagePrompt').textContent = `一筆畫「${tpl.name}」：已走 ${used.filter(Boolean).length}/${edges.length} 條線`;
+        render();
+        if (used.every(Boolean)) onLevelCleared(`成功一筆畫完成「${tpl.name}」！`);
+      } else {
+        playTone(200, 0.12, 'sawtooth');
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    render();
+    activeCleanup = () => canvas.removeEventListener('pointerdown', onDown);
+  }
+
+  // =========================================================================
+  // 4. 瞬間記憶臨摹 (5s preview, then draw with coverage tolerance)
+  // =========================================================================
+  function initMemory() {
+    const rng = mulberry32(currentLevel * 733 + (currentDiff === 'hard' ? 99 : 3));
+    const count = currentDiff === 'easy' ? 4 : 6;
+    const pts = Array.from({ length: count }, (_, i) => ({
+      x: (0.18 + (i / (count - 1)) * 0.64 + (rng() - 0.5) * 0.12) * canvas.width,
+      y: (0.25 + rng() * 0.5) * canvas.height
+    }));
+    const userPts = [];
+    let phase = 'preview'; // 'preview' | 'draw'
+    let sec = 5;
+
+    const timer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(timer);
+        phase = 'draw';
+        document.getElementById('stagePrompt').textContent = `時間到！請憑記憶點出 ${count} 個轉折點（已點 0/${count}）`;
+        render();
+      } else {
+        document.getElementById('stagePrompt').textContent = `仔細記住圖案！剩餘 ${sec} 秒…`;
+      }
+    }, 1000);
+
+    function render() {
+      clearCanvasPaper();
+      if (phase === 'preview') {
+        ctx.strokeStyle = '#3b6ea5';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.stroke();
+        pts.forEach((p, i) => {
+          ctx.fillStyle = '#ffd166';
+          ctx.strokeStyle = '#2b2723';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#2b2723'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(i + 1), p.x, p.y);
+        });
+      } else {
+        if (hintActive && userPts.length < pts.length) {
+          const target = pts[userPts.length];
+          ctx.save();
+          ctx.strokeStyle = '#e56b52'; ctx.setLineDash([6, 6]); ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(target.x, target.y, 24, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.strokeStyle = '#2e8f83'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        userPts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.stroke();
+        userPts.forEach((p, i) => {
+          ctx.fillStyle = '#4c9a57'; ctx.strokeStyle = '#2b2723'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      }
+    }
+
+    function onDown(e) {
+      if (phase !== 'draw' || levelCompleted) return;
+      const p = getPointerPos(e);
+      userPts.push(p);
+      playTone(480 + userPts.length * 40, 0.09);
+      document.getElementById('stagePrompt').textContent = `憑記憶點出轉折點（已點 ${userPts.length}/${count}）`;
+      render();
+      if (userPts.length >= count) {
+        // Coverage check with generous tolerance
+        const hits = pts.filter(tp => userPts.some(up => Math.hypot(up.x - tp.x, up.y - tp.y) <= 85)).length;
+        if (hits / count >= 0.65 || hintActive) {
+          onLevelCleared(`記憶還原成功（命中 ${hits}/${count} 個節點）！`);
+        } else {
+          userPts.length = 0;
+          document.getElementById('stagePrompt').textContent = `差一點！再試一次（命中 ${hits}/${count}），或按「提示線」`;
+          render();
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    render();
+    activeCleanup = () => { clearInterval(timer); canvas.removeEventListener('pointerdown', onDown); };
+  }
+
+  // =========================================================================
+  // 5. 物理畫線滾球 (20 obstacle layouts + hint slope + gravity)
+  // =========================================================================
+  function initPhysics() {
+    const rng = mulberry32(currentLevel * 313 + (currentDiff === 'hard' ? 77 : 5));
+    const ball = { x: 130, y: 120, vx: 1.4, vy: 0, r: 16 };
+    const basket = { x: canvas.width - 130, y: canvas.height - 110, r: 42 };
+    const obsCount = currentDiff === 'easy' ? 2 : 4;
+    const obstacles = Array.from({ length: obsCount }, (_, i) => ({
+      x: 240 + i * 130,
+      y: 220 + ((currentLevel * 47 + i * 95) % 240),
+      w: 74,
+      h: 20
+    }));
+    const lines = [];
+    let currentLine = null;
+    let running = false;
+
+    const dropBtn = document.createElement('button');
+    dropBtn.className = 'crayon-btn primary';
+    dropBtn.textContent = '▶️ 放開滾球';
+    dropBtn.onclick = () => { running = true; };
+    const clearBtn = document.createElement('button');
+    clearBtn.className = 'crayon-btn';
+    clearBtn.textContent = '🧹 重畫斜坡';
+    clearBtn.onclick = () => { lines.length = 0; running = false; ball.x = 130; ball.y = 120; ball.vx = 1.4; ball.vy = 0; };
+    subControls.append(dropBtn, clearBtn);
+    document.getElementById('stagePrompt').textContent = `關卡 ${currentLevel}：畫出斜坡引導小滾球掉進籃框！`;
+
+    function onDown(e) {
+      if (running || levelCompleted) return;
+      const p = getPointerPos(e);
+      currentLine = [p];
+      lines.push(currentLine);
+    }
+    function onMove(e) {
+      if (!currentLine) return;
+      currentLine.push(getPointerPos(e));
+    }
+    function onUp() { currentLine = null; }
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+
+    let rafId = 0;
+    function loop() {
+      clearCanvasPaper();
+      // Basket
+      ctx.fillStyle = '#ffd166'; ctx.strokeStyle = '#2b2723'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(basket.x, basket.y, basket.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2b2723'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('籃框', basket.x, basket.y + 5);
+
+      // Obstacles
+      obstacles.forEach(o => {
+        ctx.fillStyle = '#7d5ba6'; ctx.strokeStyle = '#2b2723'; ctx.lineWidth = 2.5;
+        ctx.fillRect(o.x - o.w/2, o.y - o.h/2, o.w, o.h);
+        ctx.strokeRect(o.x - o.w/2, o.y - o.h/2, o.w, o.h);
+      });
+
+      // Hint slope
+      if (hintActive) {
+        drawHintLine(ball.x, ball.y + 20, basket.x - 30, basket.y - 20, '建議斜坡');
+      }
+
+      // Drawn ramps
+      ctx.strokeStyle = '#2e8f83'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      lines.forEach(seg => {
+        if (seg.length < 2) return;
+        ctx.beginPath();
+        seg.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.stroke();
+      });
+
+      if (running && !levelCompleted) {
+        ball.vy += 0.24;
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Bounce off ramps
+        lines.forEach(seg => {
+          for (let i = 1; i < seg.length; i++) {
+            const a = seg[i - 1], b = seg[i];
+            const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+            if (Math.hypot(ball.x - mx, ball.y - my) < ball.r + 14) {
+              ball.vy = -Math.abs(ball.vy) * 0.55 - 1.2;
+              ball.vx += 0.45;
+              playTone(360, 0.06);
+            }
+          }
+        });
+        // Bounce off obstacles
+        obstacles.forEach(o => {
+          if (Math.abs(ball.x - o.x) < o.w/2 + ball.r && Math.abs(ball.y - o.y) < o.h/2 + ball.r) {
+            ball.vy = -Math.abs(ball.vy) * 0.7 - 1.5;
+            ball.vx = (ball.x < o.x ? -1 : 1) * 2.2;
+          }
+        });
+        // Bounds
+        if (ball.x < ball.r || ball.x > canvas.width - ball.r) ball.vx *= -0.8;
+        if (ball.y > canvas.height + 40) {
+          running = false;
+          ball.x = 130; ball.y = 120; ball.vx = 1.4; ball.vy = 0;
+          document.getElementById('stagePrompt').textContent = '球掉出去囉，再畫一條斜坡或按「提示線」！';
+        }
+        if (Math.hypot(ball.x - basket.x, ball.y - basket.y) <= basket.r + ball.r) {
+          running = false;
+          onLevelCleared('漂亮進球！');
+        }
+      }
+
+      // Ball
+      ctx.fillStyle = '#e56b52'; ctx.strokeStyle = '#2b2723'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      rafId = requestAnimationFrame(loop);
+    }
+    loop();
+    activeCleanup = () => {
+      cancelAnimationFrame(rafId);
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+  }
+
+  // =========================================================================
+  // 6. 算式數字著色畫 (Easy <=10 add/sub; Hard mul & 2-digit add/sub)
+  // =========================================================================
+  function initColoring() {
+    const rng = mulberry32(currentLevel * 641 + (currentDiff === 'hard' ? 55 : 9));
+    const cols = 4, rows = 3;
+    const padX = 90, padY = 85;
+    const cellW = (canvas.width - padX * 2) / cols;
+    const cellH = (canvas.height - padY * 2) / rows;
+    const colors = ['#e56b52', '#e0a126', '#4c9a57', '#3b6ea5', '#7d5ba6'];
+    let selectedColor = colors[0];
+
+    const cells = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const ans = (r * cols + c + currentLevel) % colors.length;
+        let expr = '';
+        if (currentDiff === 'easy') {
+          const a = Math.max(1, ans + 1);
+          expr = `${a} + 0`;
+          if (rng() > 0.5 && ans <= 7) expr = `${ans + 2} - 2`;
+        } else {
+          const m = ((currentLevel % 7) + 2);
+          expr = `${m} × 1` ;
+          const targetVal = (r + 1) * 10 + c;
+          expr = (c % 2 === 0) ? `${m} × ${c + 2}` : `${targetVal + 5} - 5`;
+        }
+        cells.push({ r, c, x: padX + c * cellW, y: padY + r * cellH, w: cellW, h: cellH, ans, expr, painted: false });
+      }
+    }
+
+    const paletteRow = document.createElement('div');
+    paletteRow.className = 'palette-row';
+    colors.forEach((col, idx) => {
+      const b = document.createElement('button');
+      b.className = 'swatch' + (idx === 0 ? ' selected' : '');
+      b.style.background = col;
+      b.title = `色桶 ${idx + 1}`;
+      b.onclick = () => {
+        selectedColor = col;
+        paletteRow.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+        b.classList.add('selected');
+      };
+      paletteRow.appendChild(b);
+    });
+    subControls.appendChild(paletteRow);
+    document.getElementById('stagePrompt').textContent = '挑一個顏色桶，點選算式區塊完成著色！';
+
+    function render() {
+      clearCanvasPaper();
+      cells.forEach(cell => {
+        ctx.fillStyle = cell.painted ? cell.color : '#fff8e7';
+        ctx.fillRect(cell.x, cell.y, cell.w, cell.h);
+        ctx.strokeStyle = '#2b2723'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(cell.x, cell.y, cell.w, cell.h);
+        ctx.fillStyle = cell.painted ? '#fff' : '#2b2723';
+        ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(cell.expr, cell.x + cell.w/2, cell.y + cell.h/2);
+        if (hintActive && !cell.painted) {
+          ctx.save(); ctx.strokeStyle = '#e56b52'; ctx.lineWidth = 4; ctx.setLineDash([7, 5]);
+          ctx.strokeRect(cell.x + 4, cell.y + 4, cell.w - 8, cell.h - 8);
+          ctx.restore();
+        }
+      });
+    }
+
+    function onDown(e) {
+      if (levelCompleted) return;
+      const p = getPointerPos(e);
+      const cell = cells.find(c => p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h);
+      if (!cell) return;
+      cell.painted = true;
+      cell.color = selectedColor;
+      playTone(500 + (cell.ans * 45), 0.08);
+      render();
+      if (cells.every(c => c.painted)) onLevelCleared('算式著色畫完成！');
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    render();
+    activeCleanup = () => canvas.removeEventListener('pointerdown', onDown);
+  }
+
+  // =========================================================================
+  // 7. 隱藏圖形找一找 (Intersecting geometric tiles)
+  // =========================================================================
+  function initHidden() {
+    const rng = mulberry32(currentLevel * 419 + (currentDiff === 'hard' ? 61 : 3));
+    const total = currentDiff === 'easy' ? 8 : 12;
+    const targetCount = currentDiff === 'easy' ? 3 : 5;
+    const shapes = Array.from({ length: total }, (_, i) => {
+      const angle = (i / total) * Math.PI * 2;
+      return {
+        id: i,
+        kind: i % 3 === 0 ? 'tri' : (i % 3 === 1 ? 'sq' : 'hex'),
+        x: canvas.width / 2 + Math.cos(angle) * (150 + (i % 2) * 70) + (rng() - 0.5) * 30,
+        y: canvas.height / 2 + Math.sin(angle) * (120 + (i % 2) * 55) + (rng() - 0.5) * 25,
+        r: 44 + (i % 3) * 10,
+        isTarget: i < targetCount,
+        found: false
+      };
+    });
+    const labels = { tri: '三角形', sq: '四邊形', hex: '六邊形' };
+    const wantKind = labels[shapes[0].kind];
+    const targetShapes = shapes.filter(s => s.kind === shapes[0].kind);
+
+    document.getElementById('stagePrompt').textContent = `找出所有「${wantKind}」（已找到 ${targetShapes.filter(s=>s.found).length}/${targetShapes.length}）`;
+
+    function drawPoly(s, stroke, fill) {
+      const sides = s.kind === 'tri' ? 3 : (s.kind === 'sq' ? 4 : 6);
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const a = (i / sides) * Math.PI * 2 - Math.PI / 2;
+        const px = s.x + Math.cos(a) * s.r;
+        const py = s.y + Math.sin(a) * s.r;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      ctx.strokeStyle = stroke; ctx.lineWidth = 3.5; ctx.stroke();
+    }
+
+    function render() {
+      clearCanvasPaper();
+      shapes.forEach(s => {
+        const fill = s.found ? 'rgba(76, 154, 87, 0.35)' : 'rgba(255, 255, 255, 0.35)';
+        const stroke = (hintActive && s.kind === shapes[0].kind && !s.found) ? '#e56b52' : '#2b2723';
+        drawPoly(s, stroke, fill);
+      });
+    }
+
+    function onDown(e) {
+      if (levelCompleted) return;
+      const p = getPointerPos(e);
+      const hit = shapes.find(s => Math.hypot(s.x - p.x, s.y - p.y) <= s.r + 8);
+      if (!hit) return;
+      if (hit.kind === shapes[0].kind) {
+        hit.found = true;
+        playTone(620, 0.1);
+        render();
+        const done = targetShapes.every(s => s.found);
+        document.getElementById('stagePrompt').textContent = `找出所有「${wantKind}」（已找到 ${targetShapes.filter(s=>s.found).length}/${targetShapes.length}）`;
+        if (done) onLevelCleared(`全部找到「${wantKind}」了！`);
+      } else {
+        playTone(220, 0.12, 'sawtooth');
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    render();
+    activeCleanup = () => canvas.removeEventListener('pointerdown', onDown);
+  }
+
+  // =========================================================================
+  // 8. 曼陀羅萬花筒畫布 (6 / 8 / 12 segments + rainbow brush)
+  // =========================================================================
+  function initMandala() {
+    clearCanvasPaper();
+    let segments = 8;
+    let rainbow = true;
+    let hue = 0;
+    let drawing = false;
+    let last = null;
+
+    const segSelect = document.createElement('div');
+    segSelect.className = 'palette-row';
+    [6, 8, 12].forEach(n => {
+      const b = document.createElement('button');
+      b.className = 'crayon-btn' + (n === 8 ? ' active' : '');
+      b.textContent = `${n} 等份`;
+      b.onclick = () => {
+        segments = n;
+        segSelect.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      };
+      segSelect.appendChild(b);
+    });
+    const clearBtn = document.createElement('button');
+    clearBtn.className = 'crayon-btn';
+    clearBtn.textContent = '🧹 清空';
+    clearBtn.onclick = clearCanvasPaper;
+    subControls.append(segSelect, clearBtn);
+    document.getElementById('stagePrompt').textContent = '隨手畫一筆，生成華麗的曼陀羅雪花！';
+
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    function drawSegmentLine(a, b) {
+      hue = (hue + 2) % 360;
+      const col = rainbow ? `hsl(${hue}, 82%, 52%)` : '#2e8f83';
+      for (let i = 0; i < segments; i++) {
+        const ang = (i * Math.PI * 2) / segments;
+        const rot = (p) => {
+          const dx = p.x - cx, dy = p.y - cy;
+          return { x: cx + dx * Math.cos(ang) - dy * Math.sin(ang), y: cy + dx * Math.sin(ang) + dy * Math.cos(ang) };
+        };
+        const p1 = rot(a), p2 = rot(b);
+        ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+    }
+
+    function onDown(e) { drawing = true; last = getPointerPos(e); }
+    function onMove(e) {
+      if (!drawing || !last) return;
+      const p = getPointerPos(e);
+      drawSegmentLine(last, p);
+      last = p;
+    }
+    function onUp() { drawing = false; last = null; }
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    activeCleanup = () => {
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+  }
+
+  // =========================================================================
+  // 9. 超級小畫家 (Undo/Redo, Eraser, Solid/Dashed/Marker/Spray, Shapes)
+  // =========================================================================
+  function initPainter() {
+    clearCanvasPaper();
+    let tool = 'solid';
+    let color = '#2b2723';
+    let size = 6;
+    const undoStack = [];
+    const redoStack = [];
+
+    function pushSnapshot() {
+      undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (undoStack.length > 35) undoStack.shift();
+      redoStack.length = 0;
+    }
+    pushSnapshot();
+
+    const row = document.createElement('div');
+    row.className = 'palette-row';
+    const tools = [
+      ['solid', '實線'], ['dashed', '虛線'], ['marker', '螢光筆'],
+      ['spray', '噴槍'], ['eraser', '橡皮擦'], ['rect', '矩形'], ['circle', '圓形']
+    ];
+    tools.forEach(([id, label]) => {
+      const b = document.createElement('button');
+      b.className = 'crayon-btn' + (id === tool ? ' active' : '');
+      b.textContent = label;
+      b.onclick = () => {
+        tool = id;
+        row.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      };
+      row.appendChild(b);
+    });
+
+    const undoB = document.createElement('button');
+    undoB.className = 'crayon-btn'; undoB.textContent = '↩️ 復原';
+    undoB.onclick = () => {
+      if (undoStack.length > 1) {
+        redoStack.push(undoStack.pop());
+        ctx.putImageData(undoStack[undoStack.length - 1], 0, 0);
+      }
+    };
+    const redoB = document.createElement('button');
+    redoB.className = 'crayon-btn'; redoB.textContent = '↪️ 重做';
+    redoB.onclick = () => {
+      if (redoStack.length) {
+        const img = redoStack.pop();
+        undoStack.push(img);
+        ctx.putImageData(img, 0, 0);
+      }
+    };
+    const sizeInp = document.createElement('input');
+    sizeInp.type = 'range'; sizeInp.min = 2; sizeInp.max = 28; sizeInp.value = size;
+    sizeInp.oninput = () => size = Number(sizeInp.value);
+
+    const pal = document.createElement('div');
+    pal.className = 'palette-row';
+    PALETTE.forEach((col, i) => {
+      const s = document.createElement('button');
+      s.className = 'swatch' + (i === 0 ? ' selected' : '');
+      s.style.background = col;
+      s.onclick = () => {
+        color = col;
+        pal.querySelectorAll('.swatch').forEach(x => x.classList.remove('selected'));
+        s.classList.add('selected');
+      };
+      pal.appendChild(s);
+    });
+
+    subControls.append(row, undoB, redoB, sizeInp, pal);
+    document.getElementById('stagePrompt').textContent = '自由創作畫板：支援復原/重做、多種筆刷與幾何形狀。';
+
+    let drawing = false, start = null, last = null;
+    function onDown(e) {
+      drawing = true;
+      start = last = getPointerPos(e);
+      if (tool === 'spray') sprayAt(start);
+    }
+    function onMove(e) {
+      if (!drawing) return;
+      const p = getPointerPos(e);
+      if (tool === 'spray') { sprayAt(p); return; }
+      if (tool === 'rect' || tool === 'circle') return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineWidth = tool === 'marker' ? size * 2.4 : size;
+      ctx.strokeStyle = tool === 'eraser' ? '#fffdf8' : color;
+      ctx.globalAlpha = tool === 'marker' ? 0.35 : 1;
+      ctx.setLineDash(tool === 'dashed' ? [12, 9] : []);
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.restore();
+      last = p;
+    }
+    function onUp(e) {
+      if (!drawing) return;
+      const p = getPointerPos(e);
+      if (tool === 'rect') {
+        ctx.strokeStyle = color; ctx.lineWidth = size;
+        ctx.strokeRect(start.x, start.y, p.x - start.x, p.y - start.y);
+      } else if (tool === 'circle') {
+        const r = Math.hypot(p.x - start.x, p.y - start.y);
+        ctx.strokeStyle = color; ctx.lineWidth = size;
+        ctx.beginPath(); ctx.arc(start.x, start.y, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawing = false;
+      pushSnapshot();
+    }
+    function sprayAt(p) {
+      ctx.fillStyle = color;
+      for (let i = 0; i < 18; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const rad = Math.random() * size * 1.8;
+        ctx.fillRect(p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad, 2.2, 2.2);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    activeCleanup = () => {
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+  }
+
+  // Global button bindings
+  document.getElementById('btnBackLobby').onclick = () => {
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    drawer.classList.remove('open');
+    stageView.style.display = 'none';
+    lobbyView.style.display = 'block';
+    gameToolbar.style.display = 'none';
+    lobbyToolbar.style.display = 'flex';
+    renderLobby();
+  };
+  document.getElementById('btnDiffEasy').onclick = () => {
+    currentDiff = 'easy'; syncDiffButtons();
+    currentLevel = drawLevelFromDeck(currentGame.id, currentDiff, false);
+    loadCurrentStage();
+  };
+  document.getElementById('btnDiffHard').onclick = () => {
+    currentDiff = 'hard'; syncDiffButtons();
+    currentLevel = drawLevelFromDeck(currentGame.id, currentDiff, false);
+    loadCurrentStage();
+  };
+  document.getElementById('btnShuffle').onclick = () => {
+    currentLevel = drawLevelFromDeck(currentGame.id, currentDiff, false);
+    loadCurrentStage();
+  };
+  document.getElementById('btnHint').onclick = () => {
+    hintActive = true;
+    playTone(720, 0.09);
+    // Trigger re-render by simulating no-op or reloading current stage hint
+    if (currentGame.id === 'dots' || currentGame.id === 'onestroke' || currentGame.id === 'coloring' || currentGame.id === 'hidden') {
+      canvas.dispatchEvent(new Event('hintrefresh'));
+    }
+    // Simple immediate visual feedback
+    const prevPrompt = document.getElementById('stagePrompt').textContent;
+    document.getElementById('stagePrompt').textContent = '💡 高亮提示線已開啟！';
+    setTimeout(() => { if (!levelCompleted) document.getElementById('stagePrompt').textContent = prevPrompt; }, 1600);
+  };
+  document.getElementById('btnSkip').onclick = () => {
+    if (currentGame.type !== 'puzzle') return;
+    state.skipped[`${currentGame.id}_${currentDiff}_${currentLevel}`] = true;
+    saveState();
+    currentLevel = drawLevelFromDeck(currentGame.id, currentDiff, false);
+    loadCurrentStage();
+  };
+  document.getElementById('btnNextLevel').onclick = () => {
+    if (currentGame.type === 'puzzle') {
+      currentLevel = drawLevelFromDeck(currentGame.id, currentDiff, false);
+      loadCurrentStage();
+    } else {
+      drawer.classList.remove('open');
+      clearCanvasPaper();
+    }
+  };
+  document.getElementById('btnReplayLevel').onclick = () => loadCurrentStage();
+  document.getElementById('btnToggleDrawer').onclick = () => {
+    drawer.classList.toggle('collapsed');
+    document.getElementById('btnToggleDrawer').textContent = drawer.classList.contains('collapsed') ? '展開' : '收合';
+  };
+  document.getElementById('btnSavePng').onclick = () => {
+    const a = document.createElement('a');
+    a.download = `${currentGame.id}_${currentDiff}_lv${currentLevel}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  };
+  function toggleSound() {
+    state.sound = !state.sound;
+    saveState();
+    const label = state.sound ? '🔊 音效開' : '🔇 靜音';
+    document.getElementById('btnSoundLobby').textContent = label;
+    document.getElementById('btnSoundGame').textContent = state.sound ? '🔊' : '🔇';
+  }
+  document.getElementById('btnSoundLobby').onclick = toggleSound;
+  document.getElementById('btnSoundGame').onclick = toggleSound;
+  document.getElementById('btnResetSave').onclick = () => {
+    if (confirm('確定要重置所有通關紀錄與洗牌佇列嗎？')) {
+      state = defaultState();
+      saveState();
+      renderLobby();
+    }
+  };
+
+  renderLobby();
+})();
+</script>
 </body>
 </html>
